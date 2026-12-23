@@ -19,9 +19,20 @@ Kembali ke [README.md](README.md).
 | **Stok Akun 16:9** | `renderBikinStokAkun(options)` | Showcase akun game/sosmed 16:9, judul store 3D extrusion, kontak WA/IG, dan pill harga terformat otomatis. | JPEG (896x1200) | [![Lihat Hasil](https://img.shields.io/badge/Preview-Lihat_Hasil-0969DA?style=flat-square)](docs/previews/preview-bikinstokakun.jpg) |
 | **Testimoni Transaksi** | `renderBikinTesti(options)` | Mockup 2 layar smartphone (Dark Tech & Clean Dual Phone) untuk memajang bukti transfer dan chat pelanggan. | PNG (1080x1350) | [![Lihat Hasil](https://img.shields.io/badge/Preview-Lihat_Hasil-0969DA?style=flat-square)](docs/previews/preview-bikintesti.jpg) |
 | **Setup Gaming 3D** |
-| **MLBB Fake Couple Lobby** | `renderFakeMlCouple(...)` / `renderFakeMlCoupleApi(opts)` | Kartu lobby couple *Mythical Immortal* dengan 2 foto avatar custom, 2 nama, dan 2 angka bintang berbeda (`POST /api/fakemlcouple`). | PNG (1472×2616, 2× HD) | [![Preview](https://img.shields.io/badge/Preview-Lihat_Hasil-F59E0B?style=flat-square)](docs/previews/preview-fakemlcouple.jpg) |
+| **MLBB Fake Couple Lobby** | `renderFakeMlCouple(...)` / `renderFakeMlCoupleApi(opts)` / `buildFakeMlCouplePreviewBuffer()` | Kartu lobby couple Mythical Immortal (**2 template**: #1 Gold pakai bintang, #2 Classic cukup 2 avatar + 2 nama) (`POST /api/fakemlcouple`). | PNG (1472x2616, 2x HD) | [![Preview](https://img.shields.io/badge/Preview-2_Template-F59E0B?style=flat-square)](docs/previews/preview-fakemlcouple-menu.png) | Kartu lobby couple *Mythical Immortal* dengan 2 foto avatar custom, 2 nama, dan 2 angka bintang berbeda (`POST /api/fakemlcouple`). | PNG (1472×2616, 2× HD) | [![Preview](https://img.shields.io/badge/Preview-Lihat_Hasil-F59E0B?style=flat-square)](docs/previews/preview-fakemlcouple.jpg) |
 | **MLBB In-Game Screenshot** | `renderMlbbSs(id, name1, name2)` / `buildMlbbSsPreviewBuffer()` | Screenshot couple in-game Mobile Legends (**20 template**). Nama presisi di tengah bar HP, warna & bayangan mengikuti map (`POST /api/mlbbss`). | PNG (2× HD) | [![Preview](https://img.shields.io/badge/Preview-20_Template-38BDF8?style=flat-square)](docs/previews/preview-mlbbss.png) |
 | **MLBB Portrait Couple Loading** | `renderMlbbCouple(id, name1, name2)` / `buildMlbbCouplePreviewBuffer()` | Kartu loading screen couple portrait (**30 template**). Font Regular, warna emerald/putih/emas, jarak bunga, & outline tipis 1:1 game asli MLBB (`POST /api/mlbbcouple`). | PNG (2× HD) | [![Preview](https://img.shields.io/badge/Preview-30_Template-48D896?style=flat-square)](docs/previews/preview-mlbbcouple.png) |
+
+---
+
+## 1b. Katalog MLBB Fake Couple Lobby: `fakemlcouple` (2 Template)
+
+Preview penuh: [`docs/previews/preview-fakemlcouple-menu.png`](docs/previews/preview-fakemlcouple-menu.png)
+
+| ID | Nama Template | Parameter Wajib |
+| :---: | :--- | :--- |
+| `1` | **Mythical Immortal Gold** | 2 Avatar + 2 Nama + 2 Bintang berbeda |
+| `2` | **Classic Mythical Immortal** | Hanya 2 Avatar + 2 Nama |
 
 ---
 
@@ -93,7 +104,7 @@ Preview penuh: [`docs/previews/preview-mlbbcouple.png`](docs/previews/preview-ml
 
 ---
 
-## 4. Ringkasan MLBB Canvas Studio (Total 51 Fitur / Template)
+## 4. Ringkasan MLBB Canvas Studio (Total 52 Fitur / Template)
 
 <p align="center">
   <img src="docs/previews/preview-mlbb-bundle.png" alt="MLBB Canvas Studio Bundle" width="100%" />

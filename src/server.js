@@ -40,7 +40,7 @@ const server = http.createServer(async (req, res) => {
     return res.end(JSON.stringify({
       status: 'ok',
       engine: 'zireku-canvas',
-      version: '1.1.0',
+      version: '1.3.0',
       uptime: process.uptime()
     }))
   }
@@ -122,6 +122,12 @@ const server = http.createServer(async (req, res) => {
 
     if (url.pathname === '/api/fakemlcouple') {
       const buffer = await zirekuCanvas.renderFakeMlCoupleApi(body)
+      res.writeHead(200, { 'Content-Type': 'image/png' })
+      return res.end(buffer)
+    }
+
+    if (url.pathname === '/api/fakemlcouple/preview') {
+      const buffer = await zirekuCanvas.buildFakeMlCouplePreviewBuffer()
       res.writeHead(200, { 'Content-Type': 'image/png' })
       return res.end(buffer)
     }

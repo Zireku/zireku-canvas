@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-1.2.0-FFD166?style=for-the-badge" alt="Version" />
+  <img src="https://img.shields.io/badge/Version-1.3.0-FFD166?style=for-the-badge" alt="Version" />
   <img src="https://img.shields.io/badge/Modules-14-48D896?style=for-the-badge" alt="Modules" />
   <img src="https://img.shields.io/badge/Node.js-18+-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js" />
   <img src="https://img.shields.io/badge/Canvas-@napi--rs/canvas-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="Canvas" />
@@ -17,7 +17,7 @@
 `zireku-canvas` adalah engine grafis berbasis Node.js (Skia / `@napi-rs/canvas`) untuk generate gambar WhatsApp iOS, QRIS, testimoni, dan aset MLBB langsung dari repository. Cocok dipakai di bot WhatsApp agar folder `media/` tetap ringan.
 
 Daftar lengkap 14 modul dan semua nomor template MLBB dipisah ke **[tabel.md](tabel.md)** supaya halaman ini tetap ringkas:
-- **[Lihat tabel.md (14 modul, 20 template `mlbbss`, 30 template `mlbbcouple`)](tabel.md)**
+- **[Lihat tabel.md (14 modul, 2 template `fakemlcouple`, 20 template `mlbbss`, 30 template `mlbbcouple`)](tabel.md)**
 
 ### Instalasi
 
@@ -45,15 +45,15 @@ const iqcBuf = await zirekuCanvas.renderIQC({
   time: '12.30'
 })
 
-// 2. MLBB Fake Couple Lobby (2 avatar custom + bintang berbeda)
+// 2. MLBB Fake Couple Lobby (#1 Gold pakai bintang, #2 Classic cukup 2 avatar + 2 nama)
 const lobbyBuf = await zirekuCanvas.renderFakeMlCoupleApi({
-  name1: 'zireku.com',
-  star1: '892',
+  id: 2,
+  name1: Rangga,
   avatar1: avatarBuffer1,
-  name2: 'keyaa',
-  star2: '672',
+  name2: Shizuku,
   avatar2: avatarBuffer2
 })
+const lobbyPreview = await zirekuCanvas.buildFakeMlCouplePreviewBuffer()
 
 // 3. MLBB In-Game Screenshot (nomor 1-20)
 const { buffer: ssBuf } = await zirekuCanvas.renderMlbbSs('1', 'Rangga', 'Shizuku')
@@ -72,7 +72,8 @@ npm start
 ```
 
 Endpoint MLBB (semua metode `POST`):
-- `POST /api/fakemlcouple` : `{ name1, star1, avatar1, name2, star2, avatar2 }`
+- `POST /api/fakemlcouple` : `{ id, name1, name2, avatar1, avatar2, star1?, star2? }` (`id=2` tanpa bintang)
+- `POST /api/fakemlcouple/preview` : PNG katalog 2 template lobby
 - `POST /api/mlbbss` : `{ id, name1, name2 }`
 - `POST /api/mlbbss/preview` : mengembalikan PNG katalog 20 template
 - `POST /api/mlbbcouple` : `{ id, name1, name2 }`

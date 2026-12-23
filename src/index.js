@@ -10,7 +10,7 @@ import { renderBikinTesti } from './bikintesti.js'
 import { renderSetupGaming } from './setupgaming.js'
 import { renderFakeTTVT } from './fakettvt.js'
 import { renderClubQuotes } from './clubquotes.js'
-import { renderFakeMlCouple, renderFakeMlCoupleApi } from './fakemlcouple.js'
+import { renderFakeMlCouple, renderFakeMlCoupleApi, buildFakeMlCouplePreviewBuffer, FAKE_ML_COUPLE_TEMPLATES } from './fakemlcouple.js'
 import { renderMlbbSs, renderMlbbSsApi, buildMlbbSsPreviewBuffer, MLBB_SS_TEMPLATES } from './mlbbss.js'
 import { renderMlbbCouple, renderMlbbCoupleApi, buildMlbbCouplePreviewBuffer, MLBB_COUPLE_TEMPLATES } from './mlbbcouple.js'
 
@@ -30,6 +30,8 @@ export {
   renderClubQuotes,
   renderFakeMlCouple,
   renderFakeMlCoupleApi,
+  buildFakeMlCouplePreviewBuffer,
+  FAKE_ML_COUPLE_TEMPLATES,
   renderMlbbSs,
   renderMlbbSsApi,
   buildMlbbSsPreviewBuffer,
@@ -59,6 +61,8 @@ export default {
   renderClubQuotes,
   renderFakeMlCouple,
   renderFakeMlCoupleApi,
+  buildFakeMlCouplePreviewBuffer,
+  FAKE_ML_COUPLE_TEMPLATES,
   renderMlbbSs,
   renderMlbbSsApi,
   buildMlbbSsPreviewBuffer,
