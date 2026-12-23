@@ -440,7 +440,7 @@ const TEMPLATES = {
       file: path.join(MEDIA_DIR, 'tpl_50.jpg'),
       slots: [
          { x: 179, y: 464, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 },
-         { x: 593, y: 522, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 }
+         { x: 593, y: 499, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 }
       ]
    }
 }
