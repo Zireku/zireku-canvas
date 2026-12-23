@@ -18,6 +18,7 @@
 
 Daftar lengkap 14 modul dan semua nomor template MLBB dipisah ke **[tabel.md](tabel.md)** supaya halaman ini tetap ringkas:
 - **[Lihat tabel.md (14 modul, 2 template `fakemlcouple`, 50 template `mlbbss`, 30 template `mlbbcouple`)](tabel.md)**
+- **[Panduan Teknis Gabung 2 Avatar (Baileys & Canvas)](docs/panduan-gabung-2-avatar.md)**
 
 ### Instalasi
 
