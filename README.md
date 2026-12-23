@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-1.4.0-FFD166?style=for-the-badge" alt="Version" />
+  <img src="https://img.shields.io/badge/Version-1.5.0-FFD166?style=for-the-badge" alt="Version" />
   <img src="https://img.shields.io/badge/Modules-14-48D896?style=for-the-badge" alt="Modules" />
   <img src="https://img.shields.io/badge/Node.js-18+-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js" />
   <img src="https://img.shields.io/badge/Canvas-@napi--rs/canvas-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="Canvas" />
@@ -17,7 +17,7 @@
 `zireku-canvas` adalah engine grafis berbasis Node.js (Skia / `@napi-rs/canvas`) untuk generate gambar WhatsApp iOS, QRIS, testimoni, dan aset MLBB langsung dari repository. Cocok dipakai di bot WhatsApp agar folder `media/` tetap ringan.
 
 Daftar lengkap 14 modul dan semua nomor template MLBB dipisah ke **[tabel.md](tabel.md)** supaya halaman ini tetap ringkas:
-- **[Lihat tabel.md (14 modul, 2 template `fakemlcouple`, 50 template `mlbbss`, 30 template `mlbbcouple`)](tabel.md)**
+- **[Lihat tabel.md (14 modul, 2 template `fakemlcouple`, 90 template `mlbbss`, 30 template `mlbbcouple`)](tabel.md)**
 - **[Panduan Teknis Gabung 2 Avatar (Baileys & Canvas)](docs/panduan-gabung-2-avatar.md)**
 
 ### Instalasi
@@ -56,10 +56,12 @@ const lobbyBuf = await zirekuCanvas.renderFakeMlCoupleApi({
 })
 const lobbyPreview = await zirekuCanvas.buildFakeMlCouplePreviewBuffer()
 
-// 3. MLBB In-Game Screenshot (nomor 1-50: Board 1 = 1-20, Board 2 = 21-50)
+// 3. MLBB In-Game Screenshot (1-50 Duo, 51-90 Solo cukup 1 nama)
 const { buffer: ssBuf } = await zirekuCanvas.renderMlbbSs('1', 'Rangga', 'Shizuku')
 const ssPreview = await zirekuCanvas.buildMlbbSsPreviewBuffer()
 const ssBoard2Preview = await zirekuCanvas.buildMlbbSsBoard2PreviewBuffer()
+const { buffer: soloBuf } = await zirekuCanvas.renderMlbbSs('51', 'Rangga')
+const ssBoard3Preview = await zirekuCanvas.buildMlbbSsBoard3PreviewBuffer()
 
 // 4. MLBB Portrait Couple Loading Screen (nomor 1-30)
 const { buffer: cpBuf } = await zirekuCanvas.renderMlbbCouple('1', 'Rangga', 'Shizuku')
@@ -78,7 +80,8 @@ Endpoint MLBB (semua metode `POST`):
 - `POST /api/fakemlcouple/preview` : PNG katalog 2 template lobby
 - `POST /api/mlbbss` : `{ id, name1, name2 }`
 - `POST /api/mlbbss/preview` : mengembalikan PNG katalog Board 1 (nomor 1-20)
-- `POST /api/mlbbss/board2` : mengembalikan PNG katalog Board 2 (nomor 21-50)
+- `POST /api/mlbbss/board2` : mengembalikan PNG katalog Board 2 (nomor 21-50, duo)
+- `POST /api/mlbbss/board3` : mengembalikan PNG katalog Board 3 (nomor 51-90, solo)
 - `POST /api/mlbbcouple` : `{ id, name1, name2 }`
 - `POST /api/mlbbcouple/preview` : mengembalikan PNG katalog 30 template
 

@@ -20,7 +20,7 @@ Kembali ke [README.md](README.md).
 | **Testimoni Transaksi** | `renderBikinTesti(options)` | Mockup 2 layar smartphone (Dark Tech & Clean Dual Phone) untuk memajang bukti transfer dan chat pelanggan. | PNG (1080x1350) | [![Lihat Hasil](https://img.shields.io/badge/Preview-Lihat_Hasil-0969DA?style=flat-square)](docs/previews/preview-bikintesti.jpg) |
 | **Setup Gaming 3D** |
 | **MLBB Fake Couple Lobby** | `renderFakeMlCouple(...)` / `renderFakeMlCoupleApi(opts)` / `buildFakeMlCouplePreviewBuffer()` | Kartu lobby couple Mythical Immortal (**2 template**: #1 Gold pakai bintang, #2 Classic cukup 2 avatar + 2 nama) (`POST /api/fakemlcouple`). | PNG (1472x2616, 2x HD) | [![Preview](https://img.shields.io/badge/Preview-2_Template-F59E0B?style=flat-square)](docs/previews/preview-fakemlcouple-menu.png) | Kartu lobby couple *Mythical Immortal* dengan 2 foto avatar custom, 2 nama, dan 2 angka bintang berbeda (`POST /api/fakemlcouple`). | PNG (1472×2616, 2× HD) | [![Preview](https://img.shields.io/badge/Preview-Lihat_Hasil-F59E0B?style=flat-square)](docs/previews/preview-fakemlcouple.jpg) |
-| **MLBB In-Game Screenshot** | `renderMlbbSs(id, name1, name2)` / `buildMlbbSsPreviewBuffer()` | Screenshot couple in-game Mobile Legends (**50 template**: Board 1 = `1-20`, Board 2 = `21-50`). Nama presisi di tengah bar HP, warna & bayangan mengikuti map (`POST /api/mlbbss`). | PNG (2× HD) | [![Board 1](https://img.shields.io/badge/Board_1-1--20-38BDF8?style=flat-square)](docs/previews/preview-mlbbss.png) [![Board 2](https://img.shields.io/badge/Board_2-21--50-FFD166?style=flat-square)](docs/previews/preview-mlbbss-board2.png) |
+| **MLBB In-Game Screenshot** | `renderMlbbSs(id, name1, name2)` / `buildMlbbSsPreviewBuffer()` | Screenshot in-game Mobile Legends (**90 template**: Board 1 = `1-20` Duo, Board 2 = `21-50` Duo, Board 3 = `51-90` Solo 1 nama). Nama presisi di tengah bar HP, warna & bayangan mengikuti map (`POST /api/mlbbss`). | PNG (2× HD) | [![Board 1](https://img.shields.io/badge/Board_1-1--20-38BDF8?style=flat-square)](docs/previews/preview-mlbbss.png) [![Board 2](https://img.shields.io/badge/Board_2-21--50-FFD166?style=flat-square)](docs/previews/preview-mlbbss-board2.png) [![Board 3](https://img.shields.io/badge/Board_3_Solo-51--90-48D896?style=flat-square)](docs/previews/preview-mlbbss-board3.png) |
 | **MLBB Portrait Couple Loading** | `renderMlbbCouple(id, name1, name2)` / `buildMlbbCouplePreviewBuffer()` | Kartu loading screen couple portrait (**30 template**). Font Regular, warna emerald/putih/emas, jarak bunga, & outline tipis 1:1 game asli MLBB (`POST /api/mlbbcouple`). | PNG (2× HD) | [![Preview](https://img.shields.io/badge/Preview-30_Template-48D896?style=flat-square)](docs/previews/preview-mlbbcouple.png) |
 
 ---
@@ -36,10 +36,11 @@ Preview penuh: [`docs/previews/preview-fakemlcouple-menu.png`](docs/previews/pre
 
 ---
 
-## 2. Katalog MLBB In-Game Screenshot: `mlbbss` (50 Template)
+## 2. Katalog MLBB In-Game Screenshot: `mlbbss` (90 Template)
 
-- **Board 1 (1-20):** [`docs/previews/preview-mlbbss.png`](docs/previews/preview-mlbbss.png)
-- **Board 2 (21-50):** [`docs/previews/preview-mlbbss-board2.png`](docs/previews/preview-mlbbss-board2.png)
+- **Board 1 (1-20 Duo):** [`docs/previews/preview-mlbbss.png`](docs/previews/preview-mlbbss.png)
+- **Board 2 (21-50 Duo):** [`docs/previews/preview-mlbbss-board2.png`](docs/previews/preview-mlbbss-board2.png)
+- **Board 3 (51-90 Solo, 1 nama):** [`docs/previews/preview-mlbbss-board3.png`](docs/previews/preview-mlbbss-board3.png)
 
 ### Board 1 (1-20)
 
@@ -100,6 +101,51 @@ Preview penuh: [`docs/previews/preview-fakemlcouple-menu.png`](docs/previews/pre
 | `48` | **Hayabusa X Granger** | Gojo & Guile |
 | `49` | **Ling X Floryn 2** | Sorry UwU |
 | `50` | **Kimmy X Lunox** | Aurora Emote |
+
+### Board 3 (51-90: Solo, cukup 1 nama)
+
+| ID | Hero / Skin | Tema / Keterangan |
+| :---: | :--- | :--- |
+| `51` | **Suyou Sasuke** | Solo Purple Slash |
+| `52` | **Novaria Starlight** | Solo Crystal Burst |
+| `53` | **Ling Serene Plume** | Solo River Slash |
+| `54` | **Ling Yu Zhong Emote** | Solo Mid Slash |
+| `55` | **Kagura Duck Umbrella** | Solo Rain River |
+| `56` | **Angela Sanrio** | Solo Hello Kitty |
+| `57` | **Angela Sanrio 2** | Solo River Walk |
+| `58` | **Lunox Cosmic** | Solo Dark Portal |
+| `59` | **Fanny Chicken Recall** | Solo Egg Circle |
+| `60` | **Layla Laugh Recall** | Solo Chicken Recall |
+| `61` | **Cici Dog Emote** | Solo Chicken Recall |
+| `62` | **Floryn Shiba Emote** | Solo Chicken Recall |
+| `63` | **Kagura Exorcist Recall** | Solo River Chicken |
+| `64` | **Kagura Golden Fire** | Solo Ultimate Swirl |
+| `65` | **Alice Bye Emote** | Solo River Spell |
+| `66` | **Angela Heart Recall** | Solo Chicken Recall |
+| `67` | **Change Melon Emote** | Solo Mid Lane |
+| `68` | **Lunox Blue Recall** | Solo Chicken Recall |
+| `69` | **Fanny Heart Recall** | Solo Chicken Recall |
+| `70` | **Fanny Cable Clash** | Solo Blade Dash |
+| `71` | **Gusion Fire Ice** | Solo Dual Slash |
+| `72` | **Granger Pixel** | Solo Cyber Skill |
+| `73` | **Julian Red Burst** | Solo Mid Lane |
+| `74` | **Floryn Sakura** | Solo Spring Walk |
+| `75` | **Hayabusa Shura** | Solo Shadow Ult |
+| `76` | **Saber Orange Mech** | Solo Laser Dash |
+| `77` | **Suyou Sasuke Fire** | Solo Dragon Flame |
+| `78` | **Sakura Smash** | Solo Ground Crack |
+| `79` | **Kagura Heart Emote** | Solo River Ult |
+| `80` | **Kagura Exorcist Shield** | Solo Fire Circle |
+| `81` | **Zhuxin Phoenix** | Solo Flame Wing |
+| `82` | **Odette Chicken JP** | Solo Recall River |
+| `83` | **Kalea Water Wave** | Solo Splash Dash |
+| `84` | **Floryn Chicken Recall** | Solo Egg Circle |
+| `85` | **Granger Blue Beam** | Solo Energy Shot |
+| `86` | **Killua Lightning** | Solo Blue Aura |
+| `87` | **Arlott Flower Spear** | Solo 5 Petals |
+| `88` | **Benedetta Violet** | Solo Purple Slash |
+| `89` | **Novaria Crystal 2** | Solo Starlight Burst |
+| `90` | **Hayabusa Red Cape** | Solo Shadow Blade |
 
 ---
 

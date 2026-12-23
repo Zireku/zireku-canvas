@@ -6,7 +6,9 @@ import { getAssetPath } from './common.js'
 const MEDIA_DIR = getAssetPath('canvas', 'mlbbss')
 const PREVIEW_PATH = path.join(MEDIA_DIR, 'preview_menu.png')
 const PREVIEW_BOARD2_PATH = path.join(MEDIA_DIR, 'preview_menu_board2.png')
+const PREVIEW_BOARD3_PATH = path.join(MEDIA_DIR, 'preview_menu_board3.png')
 export const MLBB_SS_BOARD2_URL = 'https://raw.githubusercontent.com/Zireku/zireku-canvas/main/docs/previews/preview-mlbbss-board2.png'
+export const MLBB_SS_BOARD3_URL = 'https://raw.githubusercontent.com/Zireku/zireku-canvas/main/docs/previews/preview-mlbbss-board3.png'
 const FONT_DIR = getAssetPath('font')
 
 const HD_SCALE = 2
@@ -442,6 +444,326 @@ const TEMPLATES = {
          { x: 179, y: 464, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 },
          { x: 593, y: 499, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 }
       ]
+   },
+   '51': {
+      id: '51', title: 'Suyou Sasuke', subtitle: 'Solo Purple Slash',
+      solo: true,
+      file: path.join(MEDIA_DIR, 'tpl_51.jpg'),
+      slots: [
+         { x: 388, y: 413, align: 'center', maxW: 216, fontSize: 22, minSize: 12 }
+      ]
+   },
+   '52': {
+      id: '52', title: 'Novaria Starlight', subtitle: 'Solo Crystal Burst',
+      solo: true,
+      file: path.join(MEDIA_DIR, 'tpl_52.jpg'),
+      slots: [
+         { x: 383, y: 479, align: 'center', maxW: 216, fontSize: 22, minSize: 12 }
+      ]
+   },
+   '53': {
+      id: '53', title: 'Ling Serene Plume', subtitle: 'Solo River Slash',
+      solo: true,
+      file: path.join(MEDIA_DIR, 'tpl_53.jpg'),
+      slots: [
+         { x: 400, y: 486, align: 'center', maxW: 216, fontSize: 22, minSize: 12 }
+      ]
+   },
+   '54': {
+      id: '54', title: 'Ling Yu Zhong Emote', subtitle: 'Solo Mid Slash',
+      solo: true,
+      file: path.join(MEDIA_DIR, 'tpl_54.jpg'),
+      slots: [
+         { x: 389, y: 486, align: 'center', maxW: 216, fontSize: 22, minSize: 12 }
+      ]
+   },
+   '55': {
+      id: '55', title: 'Kagura Duck Umbrella', subtitle: 'Solo Rain River',
+      solo: true,
+      file: path.join(MEDIA_DIR, 'tpl_55.jpg'),
+      slots: [
+         { x: 381, y: 504, align: 'center', maxW: 216, fontSize: 22, minSize: 12 }
+      ]
+   },
+   '56': {
+      id: '56', title: 'Angela Sanrio', subtitle: 'Solo Hello Kitty',
+      solo: true,
+      file: path.join(MEDIA_DIR, 'tpl_56.jpg'),
+      slots: [
+         { x: 383, y: 502, align: 'center', maxW: 216, fontSize: 22, minSize: 12 }
+      ]
+   },
+   '57': {
+      id: '57', title: 'Angela Sanrio 2', subtitle: 'Solo River Walk',
+      solo: true,
+      file: path.join(MEDIA_DIR, 'tpl_57.jpg'),
+      slots: [
+         { x: 377, y: 483, align: 'center', maxW: 216, fontSize: 22, minSize: 12 }
+      ]
+   },
+   '58': {
+      id: '58', title: 'Lunox Cosmic', subtitle: 'Solo Dark Portal',
+      solo: true,
+      file: path.join(MEDIA_DIR, 'tpl_58.jpg'),
+      slots: [
+         { x: 378, y: 511, align: 'center', maxW: 216, fontSize: 22, minSize: 12 }
+      ]
+   },
+   '59': {
+      id: '59', title: 'Fanny Chicken Recall', subtitle: 'Solo Egg Circle',
+      solo: true,
+      file: path.join(MEDIA_DIR, 'tpl_59.jpg'),
+      slots: [
+         { x: 380, y: 488, align: 'center', maxW: 216, fontSize: 22, minSize: 12 }
+      ]
+   },
+   '60': {
+      id: '60', title: 'Layla Laugh Recall', subtitle: 'Solo Chicken Recall',
+      solo: true,
+      file: path.join(MEDIA_DIR, 'tpl_60.jpg'),
+      slots: [
+         { x: 377, y: 504, align: 'center', maxW: 216, fontSize: 22, minSize: 12 }
+      ]
+   },
+   '61': {
+      id: '61', title: 'Cici Dog Emote', subtitle: 'Solo Chicken Recall',
+      solo: true,
+      file: path.join(MEDIA_DIR, 'tpl_61.jpg'),
+      slots: [
+         { x: 381, y: 485, align: 'center', maxW: 216, fontSize: 22, minSize: 12 }
+      ]
+   },
+   '62': {
+      id: '62', title: 'Floryn Shiba Emote', subtitle: 'Solo Chicken Recall',
+      solo: true,
+      file: path.join(MEDIA_DIR, 'tpl_62.jpg'),
+      slots: [
+         { x: 372, y: 528, align: 'center', maxW: 216, fontSize: 22, minSize: 12 }
+      ]
+   },
+   '63': {
+      id: '63', title: 'Kagura Exorcist Recall', subtitle: 'Solo River Chicken',
+      solo: true,
+      file: path.join(MEDIA_DIR, 'tpl_63.jpg'),
+      slots: [
+         { x: 354, y: 504, align: 'center', maxW: 216, fontSize: 22, minSize: 12 }
+      ]
+   },
+   '64': {
+      id: '64', title: 'Kagura Golden Fire', subtitle: 'Solo Ultimate Swirl',
+      solo: true,
+      file: path.join(MEDIA_DIR, 'tpl_64.jpg'),
+      slots: [
+         { x: 395, y: 479, align: 'center', maxW: 216, fontSize: 22, minSize: 12 }
+      ]
+   },
+   '65': {
+      id: '65', title: 'Alice Bye Emote', subtitle: 'Solo River Spell',
+      solo: true,
+      file: path.join(MEDIA_DIR, 'tpl_65.jpg'),
+      slots: [
+         { x: 420, y: 458, align: 'center', maxW: 216, fontSize: 22, minSize: 12 }
+      ]
+   },
+   '66': {
+      id: '66', title: 'Angela Heart Recall', subtitle: 'Solo Chicken Recall',
+      solo: true,
+      file: path.join(MEDIA_DIR, 'tpl_66.jpg'),
+      slots: [
+         { x: 390, y: 503, align: 'center', maxW: 216, fontSize: 22, minSize: 12 }
+      ]
+   },
+   '67': {
+      id: '67', title: 'Change Melon Emote', subtitle: 'Solo Mid Lane',
+      solo: true,
+      file: path.join(MEDIA_DIR, 'tpl_67.jpg'),
+      slots: [
+         { x: 392, y: 492, align: 'center', maxW: 216, fontSize: 22, minSize: 12 }
+      ]
+   },
+   '68': {
+      id: '68', title: 'Lunox Blue Recall', subtitle: 'Solo Chicken Recall',
+      solo: true,
+      file: path.join(MEDIA_DIR, 'tpl_68.jpg'),
+      slots: [
+         { x: 377, y: 505, align: 'center', maxW: 216, fontSize: 22, minSize: 12 }
+      ]
+   },
+   '69': {
+      id: '69', title: 'Fanny Heart Recall', subtitle: 'Solo Chicken Recall',
+      solo: true,
+      file: path.join(MEDIA_DIR, 'tpl_69.jpg'),
+      slots: [
+         { x: 384, y: 503, align: 'center', maxW: 216, fontSize: 22, minSize: 12 }
+      ]
+   },
+   '70': {
+      id: '70', title: 'Fanny Cable Clash', subtitle: 'Solo Blade Dash',
+      solo: true,
+      file: path.join(MEDIA_DIR, 'tpl_70.jpg'),
+      slots: [
+         { x: 388, y: 504, align: 'center', maxW: 216, fontSize: 22, minSize: 12 }
+      ]
+   },
+   '71': {
+      id: '71', title: 'Gusion Fire Ice', subtitle: 'Solo Dual Slash',
+      solo: true,
+      file: path.join(MEDIA_DIR, 'tpl_71.jpg'),
+      slots: [
+         { x: 374, y: 468, align: 'center', maxW: 216, fontSize: 22, minSize: 12 }
+      ]
+   },
+   '72': {
+      id: '72', title: 'Granger Pixel', subtitle: 'Solo Cyber Skill',
+      solo: true,
+      file: path.join(MEDIA_DIR, 'tpl_72.jpg'),
+      slots: [
+         { x: 380, y: 458, align: 'center', maxW: 211, fontSize: 21.5, minSize: 12 }
+      ]
+   },
+   '73': {
+      id: '73', title: 'Julian Red Burst', subtitle: 'Solo Mid Lane',
+      solo: true,
+      file: path.join(MEDIA_DIR, 'tpl_73.jpg'),
+      slots: [
+         { x: 383, y: 469, align: 'center', maxW: 216, fontSize: 22, minSize: 12 }
+      ]
+   },
+   '74': {
+      id: '74', title: 'Floryn Sakura', subtitle: 'Solo Spring Walk',
+      solo: true,
+      file: path.join(MEDIA_DIR, 'tpl_74.jpg'),
+      slots: [
+         { x: 388, y: 503, align: 'center', maxW: 216, fontSize: 22, minSize: 12 }
+      ]
+   },
+   '75': {
+      id: '75', title: 'Hayabusa Shura', subtitle: 'Solo Shadow Ult',
+      solo: true,
+      file: path.join(MEDIA_DIR, 'tpl_75.jpg'),
+      slots: [
+         { x: 388, y: 476, align: 'center', maxW: 216, fontSize: 22, minSize: 12 }
+      ]
+   },
+   '76': {
+      id: '76', title: 'Saber Orange Mech', subtitle: 'Solo Laser Dash',
+      solo: true,
+      file: path.join(MEDIA_DIR, 'tpl_76.jpg'),
+      slots: [
+         { x: 388, y: 358, align: 'center', maxW: 216, fontSize: 22, minSize: 12 }
+      ]
+   },
+   '77': {
+      id: '77', title: 'Suyou Sasuke Fire', subtitle: 'Solo Dragon Flame',
+      solo: true,
+      file: path.join(MEDIA_DIR, 'tpl_77.jpg'),
+      slots: [
+         { x: 388, y: 414, align: 'center', maxW: 216, fontSize: 22, minSize: 12 }
+      ]
+   },
+   '78': {
+      id: '78', title: 'Sakura Smash', subtitle: 'Solo Ground Crack',
+      solo: true,
+      file: path.join(MEDIA_DIR, 'tpl_78.jpg'),
+      slots: [
+         { x: 399, y: 469, align: 'center', maxW: 216, fontSize: 22, minSize: 12 }
+      ]
+   },
+   '79': {
+      id: '79', title: 'Kagura Heart Emote', subtitle: 'Solo River Ult',
+      solo: true,
+      file: path.join(MEDIA_DIR, 'tpl_79.jpg'),
+      slots: [
+         { x: 344, y: 523, align: 'center', maxW: 216, fontSize: 22, minSize: 12 }
+      ]
+   },
+   '80': {
+      id: '80', title: 'Kagura Exorcist Shield', subtitle: 'Solo Fire Circle',
+      solo: true,
+      file: path.join(MEDIA_DIR, 'tpl_80.jpg'),
+      slots: [
+         { x: 368, y: 503, align: 'center', maxW: 216, fontSize: 22, minSize: 12 }
+      ]
+   },
+   '81': {
+      id: '81', title: 'Zhuxin Phoenix', subtitle: 'Solo Flame Wing',
+      solo: true,
+      file: path.join(MEDIA_DIR, 'tpl_81.jpg'),
+      slots: [
+         { x: 391, y: 487, align: 'center', maxW: 216, fontSize: 22, minSize: 12 }
+      ]
+   },
+   '82': {
+      id: '82', title: 'Odette Chicken JP', subtitle: 'Solo Recall River',
+      solo: true,
+      file: path.join(MEDIA_DIR, 'tpl_82.jpg'),
+      slots: [
+         { x: 382, y: 490, align: 'center', maxW: 216, fontSize: 22, minSize: 12 }
+      ]
+   },
+   '83': {
+      id: '83', title: 'Kalea Water Wave', subtitle: 'Solo Splash Dash',
+      solo: true,
+      file: path.join(MEDIA_DIR, 'tpl_83.jpg'),
+      slots: [
+         { x: 394, y: 516, align: 'center', maxW: 216, fontSize: 22, minSize: 12 }
+      ]
+   },
+   '84': {
+      id: '84', title: 'Floryn Chicken Recall', subtitle: 'Solo Egg Circle',
+      solo: true,
+      file: path.join(MEDIA_DIR, 'tpl_84.jpg'),
+      slots: [
+         { x: 367, y: 482, align: 'center', maxW: 216, fontSize: 22, minSize: 12 }
+      ]
+   },
+   '85': {
+      id: '85', title: 'Granger Blue Beam', subtitle: 'Solo Energy Shot',
+      solo: true,
+      file: path.join(MEDIA_DIR, 'tpl_85.jpg'),
+      slots: [
+         { x: 384, y: 438, align: 'center', maxW: 216, fontSize: 22, minSize: 12 }
+      ]
+   },
+   '86': {
+      id: '86', title: 'Killua Lightning', subtitle: 'Solo Blue Aura',
+      solo: true,
+      file: path.join(MEDIA_DIR, 'tpl_86.jpg'),
+      slots: [
+         { x: 385, y: 480, align: 'center', maxW: 216, fontSize: 22, minSize: 12 }
+      ]
+   },
+   '87': {
+      id: '87', title: 'Arlott Flower Spear', subtitle: 'Solo 5 Petals',
+      solo: true,
+      file: path.join(MEDIA_DIR, 'tpl_87.jpg'),
+      slots: [
+         { x: 334, y: 482, align: 'center', maxW: 216, fontSize: 22, minSize: 12 }
+      ]
+   },
+   '88': {
+      id: '88', title: 'Benedetta Violet', subtitle: 'Solo Purple Slash',
+      solo: true,
+      file: path.join(MEDIA_DIR, 'tpl_88.jpg'),
+      slots: [
+         { x: 387, y: 486, align: 'center', maxW: 216, fontSize: 22, minSize: 12 }
+      ]
+   },
+   '89': {
+      id: '89', title: 'Novaria Crystal 2', subtitle: 'Solo Starlight Burst',
+      solo: true,
+      file: path.join(MEDIA_DIR, 'tpl_89.jpg'),
+      slots: [
+         { x: 388, y: 480, align: 'center', maxW: 216, fontSize: 22, minSize: 12 }
+      ]
+   },
+   '90': {
+      id: '90', title: 'Hayabusa Red Cape', subtitle: 'Solo Shadow Blade',
+      solo: true,
+      file: path.join(MEDIA_DIR, 'tpl_90.jpg'),
+      slots: [
+         { x: 388, y: 486, align: 'center', maxW: 216, fontSize: 22, minSize: 12 }
+      ]
    }
 }
 
@@ -460,6 +782,7 @@ let UI_FONT_STACK = 'sans-serif'
 const templateCache = new Map()
 let previewBufferCache = null
 let previewBoard2BufferCache = null
+let previewBoard3BufferCache = null
 
 function ensureFonts() {
    if (fontRegistered) return { nameFont: UI_FONT_STACK, uiFont: UI_FONT_STACK }
@@ -568,10 +891,11 @@ function drawInGameName(ctx, rawName, slot, fontStack) {
    const rimR = Math.round(bg.r * 0.16)
    const rimG = Math.round(bg.g * 0.16)
    const rimB = Math.round(bg.b * 0.16)
+   const veryBrightBg = bg.lum > 155
    const brightBg = bg.lum > 125
-   const rimAlpha = brightBg ? 0.80 : 0.62
-   const shadowAlpha = brightBg ? 0.88 : 0.72
-   const rimW = brightBg ? 1.65 : 1.25
+   const rimAlpha = veryBrightBg ? 0.86 : (brightBg ? 0.80 : 0.62)
+   const shadowAlpha = veryBrightBg ? 0.92 : (brightBg ? 0.88 : 0.72)
+   const rimW = veryBrightBg ? 1.85 : (brightBg ? 1.65 : 1.25)
 
    ctx.save()
    ctx.translate(slot.x, slot.y)
@@ -580,7 +904,7 @@ function drawInGameName(ctx, rawName, slot, fontStack) {
    // Pass 1: Soft ambient shadow matching local background luminance/color
    ctx.globalAlpha = 0.96
    ctx.shadowColor = `rgba(${rimR}, ${rimG}, ${rimB}, ${shadowAlpha})`
-   ctx.shadowBlur = brightBg ? 3.2 : 2.5
+   ctx.shadowBlur = veryBrightBg ? 4.0 : (brightBg ? 3.2 : 2.5)
    ctx.shadowOffsetX = 0
    ctx.shadowOffsetY = 1.0
    ctx.fillStyle = `rgba(${rimR}, ${rimG}, ${rimB}, 0.55)`
@@ -597,9 +921,10 @@ function drawInGameName(ctx, rawName, slot, fontStack) {
    ctx.strokeText(displayText, 0, 0)
 
    // Pass 3: Slightly warm-tinted off-white MLBB HUD fill (picks up ~5% ambient scene tone)
-   const tintR = Math.round(255 * 0.96 + bg.r * 0.04)
-   const tintG = Math.round(255 * 0.96 + bg.g * 0.04)
-   const tintB = Math.round(255 * 0.96 + bg.b * 0.04)
+   const tintMix = veryBrightBg ? 0.06 : 0.04
+   const tintR = Math.round(255 * (1 - tintMix) + bg.r * tintMix)
+   const tintG = Math.round(255 * (1 - tintMix) + bg.g * tintMix)
+   const tintB = Math.round(255 * (1 - tintMix) + bg.b * tintMix)
    const botR = Math.max(220, tintR - 14)
    const botG = Math.max(222, tintG - 13)
    const botB = Math.max(226, tintB - 11)
@@ -621,8 +946,8 @@ export async function renderMlbbSs(choiceId, name1, name2) {
    const c1 = createCanvas(raw.width, raw.height)
    const ctx1 = c1.getContext('2d')
    ctx1.drawImage(raw, 0, 0)
-   drawInGameName(ctx1, name1, tpl.slots[0], nameFont)
-   drawInGameName(ctx1, name2, tpl.slots[1], nameFont)
+   if (tpl.slots[0]) drawInGameName(ctx1, name1, tpl.slots[0], nameFont)
+   if (!tpl.solo && tpl.slots[1]) drawInGameName(ctx1, name2, tpl.slots[1], nameFont)
 
    // Upscale full composited frame together to crisp 2x HD lossless PNG
    const outW = raw.width * HD_SCALE
@@ -866,6 +1191,26 @@ export async function buildMlbbSsBoard2PreviewBuffer() {
       footerText: 'Contoh: .mlbbss 21 nama | nama   •   Board 1: ketik .mlbbss (nomor 1-20)'
    })
    previewBoard2BufferCache = buf
+   return buf
+}
+
+
+export async function buildMlbbSsBoard3PreviewBuffer() {
+   if (fs.existsSync(PREVIEW_BOARD3_PATH)) {
+      if (previewBoard3BufferCache) return previewBoard3BufferCache
+      previewBoard3BufferCache = fs.readFileSync(PREVIEW_BOARD3_PATH)
+      return previewBoard3BufferCache
+   }
+   const ids = Object.keys(TEMPLATES).filter(id => Number(id) >= 51 && Number(id) <= 90)
+   const buf = await buildBoardPreviewBuffer({
+      ids,
+      filePath: PREVIEW_BOARD3_PATH,
+      title: 'MLBB IN-GAME SCREENSHOT - BOARD 3 (SOLO)',
+      subtitle: 'Pilih nomor 51-90  •  Cukup input 1 nama saja (tanpa tanda |)',
+      cols: 8,
+      footerText: 'Contoh: .mlbbss 51 nama   •   Duo: .mlbbss (1-20) atau .mlbbss board 2 (21-50)'
+   })
+   previewBoard3BufferCache = buf
    return buf
 }
 
