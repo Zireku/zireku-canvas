@@ -5,6 +5,8 @@ import { getAssetPath } from './common.js'
 
 const MEDIA_DIR = getAssetPath('canvas', 'mlbbss')
 const PREVIEW_PATH = path.join(MEDIA_DIR, 'preview_menu.png')
+const PREVIEW_BOARD2_PATH = path.join(MEDIA_DIR, 'preview_menu_board2.png')
+export const MLBB_SS_BOARD2_URL = 'https://raw.githubusercontent.com/Zireku/zireku-canvas/main/docs/previews/preview-mlbbss-board2.png'
 const FONT_DIR = getAssetPath('font')
 
 const HD_SCALE = 2
@@ -200,6 +202,246 @@ const TEMPLATES = {
          { x: 229, y: 495, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 },
          { x: 568, y: 486, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 }
       ]
+   },
+   '21': {
+      id: '21', title: 'Ling X Suyou', subtitle: 'Horn Emote',
+      file: path.join(MEDIA_DIR, 'tpl_21.jpg'),
+      slots: [
+         { x: 211, y: 482, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 },
+         { x: 563, y: 488, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 }
+      ]
+   },
+   '22': {
+      id: '22', title: 'Suyou X Ling', subtitle: 'Clash Mid',
+      file: path.join(MEDIA_DIR, 'tpl_22.jpg'),
+      slots: [
+         { x: 244, y: 486, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 },
+         { x: 519, y: 496, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 }
+      ]
+   },
+   '23': {
+      id: '23', title: 'Suyou X Benedetta', subtitle: 'Wlee Emote',
+      file: path.join(MEDIA_DIR, 'tpl_23.jpg'),
+      slots: [
+         { x: 221, y: 478, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 },
+         { x: 542, y: 482, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 }
+      ]
+   },
+   '24': {
+      id: '24', title: 'Gusion X Benedetta', subtitle: 'Wlee & Horn',
+      file: path.join(MEDIA_DIR, 'tpl_24.jpg'),
+      slots: [
+         { x: 231, y: 439, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 },
+         { x: 528, y: 486, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 }
+      ]
+   },
+   '25': {
+      id: '25', title: 'Yin X Ling', subtitle: 'Iori & Gojo',
+      file: path.join(MEDIA_DIR, 'tpl_25.jpg'),
+      slots: [
+         { x: 230, y: 475, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 },
+         { x: 535, y: 475, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 }
+      ]
+   },
+   '26': {
+      id: '26', title: 'Fanny X Angela', subtitle: 'Double Heart',
+      file: path.join(MEDIA_DIR, 'tpl_26.jpg'),
+      slots: [
+         { x: 228, y: 503, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 },
+         { x: 549, y: 523, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 }
+      ]
+   },
+   '27': {
+      id: '27', title: 'Kagura X Gusion', subtitle: 'Blossom & Laugh',
+      file: path.join(MEDIA_DIR, 'tpl_27.jpg'),
+      slots: [
+         { x: 277, y: 543, align: 'center', maxW: 222, fontSize: 22.6, minSize: 12 },
+         { x: 539, y: 507, align: 'center', maxW: 222, fontSize: 22.6, minSize: 12 }
+      ]
+   },
+   '28': {
+      id: '28', title: 'Itachi X Kakashi', subtitle: 'Naruto Clash',
+      file: path.join(MEDIA_DIR, 'tpl_28.jpg'),
+      slots: [
+         { x: 226, y: 504, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 },
+         { x: 547, y: 503, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 }
+      ]
+   },
+   '29': {
+      id: '29', title: 'Gojo X Megumi', subtitle: 'EVOS Emote',
+      file: path.join(MEDIA_DIR, 'tpl_29.jpg'),
+      slots: [
+         { x: 278, y: 493, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 },
+         { x: 544, y: 502, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 }
+      ]
+   },
+   '30': {
+      id: '30', title: 'Kakashi X Granger', subtitle: 'Geek Fam Emote',
+      file: path.join(MEDIA_DIR, 'tpl_30.jpg'),
+      slots: [
+         { x: 210, y: 501, align: 'center', maxW: 222, fontSize: 22.6, minSize: 12 },
+         { x: 559, y: 514, align: 'center', maxW: 222, fontSize: 22.6, minSize: 12 }
+      ]
+   },
+   '31': {
+      id: '31', title: 'Ling X Floryn', subtitle: 'Angela & Melon',
+      file: path.join(MEDIA_DIR, 'tpl_31.jpg'),
+      slots: [
+         { x: 262, y: 465, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 },
+         { x: 540, y: 511, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 }
+      ]
+   },
+   '32': {
+      id: '32', title: 'Hayabusa X Minato', subtitle: 'Naruto Dash',
+      file: path.join(MEDIA_DIR, 'tpl_32.jpg'),
+      slots: [
+         { x: 282, y: 427, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 },
+         { x: 558, y: 458, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 }
+      ]
+   },
+   '33': {
+      id: '33', title: 'Granger X Lunox', subtitle: 'Pro Emote Clash',
+      file: path.join(MEDIA_DIR, 'tpl_33.jpg'),
+      slots: [
+         { x: 189, y: 485, align: 'center', maxW: 222, fontSize: 22.6, minSize: 12 },
+         { x: 608, y: 504, align: 'center', maxW: 222, fontSize: 22.6, minSize: 12 }
+      ]
+   },
+   '34': {
+      id: '34', title: 'Rafaela X Argus', subtitle: 'Winged Clash',
+      file: path.join(MEDIA_DIR, 'tpl_34.jpg'),
+      slots: [
+         { x: 240, y: 489, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 },
+         { x: 510, y: 494, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 }
+      ]
+   },
+   '35': {
+      id: '35', title: 'Kagura X Suyou', subtitle: 'Heart & Love',
+      file: path.join(MEDIA_DIR, 'tpl_35.jpg'),
+      slots: [
+         { x: 276, y: 457, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 },
+         { x: 492, y: 466, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 }
+      ]
+   },
+   '36': {
+      id: '36', title: 'Gojo X Yin', subtitle: 'Liquid Emote',
+      file: path.join(MEDIA_DIR, 'tpl_36.jpg'),
+      slots: [
+         { x: 247, y: 498, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 },
+         { x: 534, y: 509, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 }
+      ]
+   },
+   '37': {
+      id: '37', title: 'Lancelot X Yin', subtitle: 'Horn Emotes',
+      file: path.join(MEDIA_DIR, 'tpl_37.jpg'),
+      slots: [
+         { x: 181, y: 478, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 },
+         { x: 598, y: 473, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 }
+      ]
+   },
+   '38': {
+      id: '38', title: 'Yin X Yi Sun-shin', subtitle: 'Cry & Wlee',
+      file: path.join(MEDIA_DIR, 'tpl_38.jpg'),
+      slots: [
+         { x: 209, y: 475, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 },
+         { x: 570, y: 475, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 }
+      ]
+   },
+   '39': {
+      id: '39', title: 'Chou X Yu Zhong', subtitle: 'KOF & Dragon',
+      file: path.join(MEDIA_DIR, 'tpl_39.jpg'),
+      slots: [
+         { x: 229, y: 488, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 },
+         { x: 559, y: 489, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 }
+      ]
+   },
+   '40': {
+      id: '40', title: 'Yu Zhong X Nolan', subtitle: 'Dragon & Void',
+      file: path.join(MEDIA_DIR, 'tpl_40.jpg'),
+      slots: [
+         { x: 209, y: 461, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 },
+         { x: 569, y: 500, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 }
+      ]
+   },
+   '41': {
+      id: '41', title: 'Benedetta X Fanny', subtitle: 'Horn & Laugh',
+      file: path.join(MEDIA_DIR, 'tpl_41.jpg'),
+      slots: [
+         { x: 198, y: 474, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 },
+         { x: 531, y: 486, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 }
+      ]
+   },
+   '42': {
+      id: '42', title: 'Angela X Kagura', subtitle: 'Love Emotes',
+      file: path.join(MEDIA_DIR, 'tpl_42.jpg'),
+      slots: [
+         { x: 235, y: 498, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 },
+         { x: 545, y: 504, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 }
+      ]
+   },
+   '43': {
+      id: '43', title: 'Hayabusa X Fanny', subtitle: 'Slash Clash',
+      file: path.join(MEDIA_DIR, 'tpl_43.jpg'),
+      slots: [
+         { x: 224, y: 473, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 },
+         { x: 574, y: 471, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 }
+      ]
+   },
+   '44': {
+      id: '44', title: 'Fanny X Lancelot', subtitle: 'Blade Clash',
+      file: path.join(MEDIA_DIR, 'tpl_44.jpg'),
+      slots: [
+         { x: 226, y: 511, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 },
+         { x: 549, y: 514, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 }
+      ]
+   },
+   '45': {
+      id: '45', title: 'Suyou X Julian', subtitle: 'Sleep & Horn',
+      file: path.join(MEDIA_DIR, 'tpl_45.jpg'),
+      slots: [
+         { x: 262, y: 500, align: 'center', maxW: 222, fontSize: 22.6, minSize: 12 },
+         { x: 556, y: 470, align: 'center', maxW: 222, fontSize: 22.6, minSize: 12 }
+      ]
+   },
+   '46': {
+      id: '46', title: 'Granger X Fanny', subtitle: 'Iori Emote',
+      file: path.join(MEDIA_DIR, 'tpl_46.jpg'),
+      slots: [
+         { x: 164, y: 501, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 },
+         { x: 555, y: 503, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 }
+      ]
+   },
+   '47': {
+      id: '47', title: 'Lancelot X Fanny', subtitle: 'Gojo & Sheeesh',
+      file: path.join(MEDIA_DIR, 'tpl_47.jpg'),
+      slots: [
+         { x: 222, y: 480, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 },
+         { x: 522, y: 448, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 }
+      ]
+   },
+   '48': {
+      id: '48', title: 'Hayabusa X Granger', subtitle: 'Gojo & Guile',
+      file: path.join(MEDIA_DIR, 'tpl_48.jpg'),
+      slots: [
+         { x: 211, y: 477, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 },
+         { x: 545, y: 466, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 }
+      ]
+   },
+   '49': {
+      id: '49', title: 'Ling X Floryn 2', subtitle: 'Sorry UwU',
+      file: path.join(MEDIA_DIR, 'tpl_49.jpg'),
+      slots: [
+         { x: 249, y: 490, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 },
+         { x: 521, y: 494, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 }
+      ]
+   },
+   '50': {
+      id: '50', title: 'Kimmy X Lunox', subtitle: 'Aurora Emote',
+      file: path.join(MEDIA_DIR, 'tpl_50.jpg'),
+      slots: [
+         { x: 179, y: 464, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 },
+         { x: 593, y: 522, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 }
+      ]
    }
 }
 
@@ -217,6 +459,7 @@ let FONT_STACK = 'sans-serif'
 let UI_FONT_STACK = 'sans-serif'
 const templateCache = new Map()
 let previewBufferCache = null
+let previewBoard2BufferCache = null
 
 function ensureFonts() {
    if (fontRegistered) return { nameFont: UI_FONT_STACK, uiFont: UI_FONT_STACK }
@@ -505,6 +748,126 @@ export async function buildPreviewMenuBuffer() {
    return buf
 }
 
+
+
+export async function buildBoardPreviewBuffer({ ids, filePath, title, subtitle, cols = 6, footerText }) {
+   if (filePath && fs.existsSync(filePath)) {
+      return fs.readFileSync(filePath)
+   }
+   const { uiFont } = ensureFonts()
+   const rows = Math.ceil(ids.length / cols)
+   const W = 1920
+   const padX = 36
+   const gapX = 18
+   const gapY = 20
+   const headerH = 116
+   const footerH = 64
+   const cardW = Math.floor((W - padX * 2 - gapX * (cols - 1)) / cols)
+   const imgH = 278
+   const cardH = imgH + 68
+   const H = headerH + rows * cardH + (rows - 1) * gapY + footerH
+
+   const canvas = createCanvas(W, H)
+   const ctx = canvas.getContext('2d')
+
+   const bg = ctx.createLinearGradient(0, 0, 0, H)
+   bg.addColorStop(0, '#0f172a')
+   bg.addColorStop(1, '#111827')
+   ctx.fillStyle = bg
+   ctx.fillRect(0, 0, W, H)
+
+   ctx.textAlign = 'center'
+   ctx.fillStyle = '#FFD166'
+   ctx.font = `700 40px ${uiFont}`
+   ctx.fillText(title, W / 2, 56)
+   ctx.fillStyle = '#CBD5E1'
+   ctx.font = `500 22px ${uiFont}`
+   ctx.fillText(subtitle, W / 2, 92)
+
+   const rr = (x, y, w, h, r) => {
+      ctx.beginPath()
+      ctx.moveTo(x + r, y)
+      ctx.arcTo(x + w, y, x + w, y + h, r)
+      ctx.arcTo(x + w, y + h, x, y + h, r)
+      ctx.arcTo(x, y + h, x, y, r)
+      ctx.arcTo(x, y, x + w, y, r)
+      ctx.closePath()
+   }
+
+   for (let i = 0; i < ids.length; i++) {
+      const id = String(ids[i])
+      const tpl = TEMPLATES[id]
+      if (!tpl) continue
+      const img = await getTemplateImage(id)
+      const col = i % cols
+      const row = Math.floor(i / cols)
+      const x = padX + col * (cardW + gapX)
+      const y = headerH + row * (cardH + gapY)
+
+      rr(x, y, cardW, cardH, 16)
+      ctx.fillStyle = '#1e293b'
+      ctx.fill()
+      ctx.lineWidth = 1.5
+      ctx.strokeStyle = 'rgba(255, 209, 102, 0.28)'
+      ctx.stroke()
+
+      const ix = x + 10, iy = y + 10, iw = cardW - 20, ih = imgH - 12
+      ctx.save()
+      rr(ix, iy, iw, ih, 12)
+      ctx.clip()
+      const ir = img.width / img.height, br = iw / ih
+      let dw, dh, dx, dy
+      if (ir > br) { dh = ih; dw = dh * ir; dx = ix - (dw - iw) / 2; dy = iy }
+      else { dw = iw; dh = dw / ir; dx = ix; dy = iy - (dh - ih) / 2 }
+      ctx.drawImage(img, dx, dy, dw, dh)
+      ctx.restore()
+
+      // Number badge
+      const bw = id.length >= 2 ? 42 : 34
+      rr(ix + 8, iy + 8, bw, 32, 8)
+      ctx.fillStyle = '#FFD166'
+      ctx.fill()
+      ctx.fillStyle = '#0f172a'
+      ctx.font = `700 18px ${uiFont}`
+      ctx.textAlign = 'center'
+      ctx.fillText(id, ix + 8 + bw / 2, iy + 30)
+
+      // Title & subtitle
+      ctx.textAlign = 'center'
+      ctx.fillStyle = '#F8FAFC'
+      ctx.font = `700 16px ${uiFont}`
+      ctx.fillText(`${id}. ${tpl.title}`, x + cardW / 2, y + imgH + 26)
+      ctx.fillStyle = '#94A3B8'
+      ctx.font = `500 13px ${uiFont}`
+      ctx.fillText(tpl.subtitle, x + cardW / 2, y + imgH + 48)
+   }
+
+   ctx.textAlign = 'center'
+   ctx.fillStyle = '#FBBF24'
+   ctx.font = `600 19px ${uiFont}`
+   ctx.fillText(footerText || 'Contoh: .mlbbss 21 nama | nama', W / 2, H - 24)
+
+   return canvas.toBuffer('image/png')
+}
+
+export async function buildMlbbSsBoard2PreviewBuffer() {
+   if (fs.existsSync(PREVIEW_BOARD2_PATH)) {
+      if (previewBoard2BufferCache) return previewBoard2BufferCache
+      previewBoard2BufferCache = fs.readFileSync(PREVIEW_BOARD2_PATH)
+      return previewBoard2BufferCache
+   }
+   const ids = Object.keys(TEMPLATES).filter(id => Number(id) >= 21 && Number(id) <= 50)
+   const buf = await buildBoardPreviewBuffer({
+      ids,
+      filePath: PREVIEW_BOARD2_PATH,
+      title: 'MLBB IN-GAME SCREENSHOT - BOARD 2 (RANDOM DUO)',
+      subtitle: 'Pilih nomor 21-50  •  Cukup input 2 nama saja',
+      cols: 6,
+      footerText: 'Contoh: .mlbbss 21 nama | nama   •   Board 1: ketik .mlbbss (nomor 1-20)'
+   })
+   previewBoard2BufferCache = buf
+   return buf
+}
 
 export const MLBB_SS_TEMPLATES = TEMPLATES
 export const buildMlbbSsPreviewBuffer = buildPreviewMenuBuffer

@@ -20,7 +20,7 @@ Kembali ke [README.md](README.md).
 | **Testimoni Transaksi** | `renderBikinTesti(options)` | Mockup 2 layar smartphone (Dark Tech & Clean Dual Phone) untuk memajang bukti transfer dan chat pelanggan. | PNG (1080x1350) | [![Lihat Hasil](https://img.shields.io/badge/Preview-Lihat_Hasil-0969DA?style=flat-square)](docs/previews/preview-bikintesti.jpg) |
 | **Setup Gaming 3D** |
 | **MLBB Fake Couple Lobby** | `renderFakeMlCouple(...)` / `renderFakeMlCoupleApi(opts)` / `buildFakeMlCouplePreviewBuffer()` | Kartu lobby couple Mythical Immortal (**2 template**: #1 Gold pakai bintang, #2 Classic cukup 2 avatar + 2 nama) (`POST /api/fakemlcouple`). | PNG (1472x2616, 2x HD) | [![Preview](https://img.shields.io/badge/Preview-2_Template-F59E0B?style=flat-square)](docs/previews/preview-fakemlcouple-menu.png) | Kartu lobby couple *Mythical Immortal* dengan 2 foto avatar custom, 2 nama, dan 2 angka bintang berbeda (`POST /api/fakemlcouple`). | PNG (1472×2616, 2× HD) | [![Preview](https://img.shields.io/badge/Preview-Lihat_Hasil-F59E0B?style=flat-square)](docs/previews/preview-fakemlcouple.jpg) |
-| **MLBB In-Game Screenshot** | `renderMlbbSs(id, name1, name2)` / `buildMlbbSsPreviewBuffer()` | Screenshot couple in-game Mobile Legends (**20 template**). Nama presisi di tengah bar HP, warna & bayangan mengikuti map (`POST /api/mlbbss`). | PNG (2× HD) | [![Preview](https://img.shields.io/badge/Preview-20_Template-38BDF8?style=flat-square)](docs/previews/preview-mlbbss.png) |
+| **MLBB In-Game Screenshot** | `renderMlbbSs(id, name1, name2)` / `buildMlbbSsPreviewBuffer()` | Screenshot couple in-game Mobile Legends (**50 template**: Board 1 = `1-20`, Board 2 = `21-50`). Nama presisi di tengah bar HP, warna & bayangan mengikuti map (`POST /api/mlbbss`). | PNG (2× HD) | [![Board 1](https://img.shields.io/badge/Board_1-1--20-38BDF8?style=flat-square)](docs/previews/preview-mlbbss.png) [![Board 2](https://img.shields.io/badge/Board_2-21--50-FFD166?style=flat-square)](docs/previews/preview-mlbbss-board2.png) |
 | **MLBB Portrait Couple Loading** | `renderMlbbCouple(id, name1, name2)` / `buildMlbbCouplePreviewBuffer()` | Kartu loading screen couple portrait (**30 template**). Font Regular, warna emerald/putih/emas, jarak bunga, & outline tipis 1:1 game asli MLBB (`POST /api/mlbbcouple`). | PNG (2× HD) | [![Preview](https://img.shields.io/badge/Preview-30_Template-48D896?style=flat-square)](docs/previews/preview-mlbbcouple.png) |
 
 ---
@@ -36,9 +36,12 @@ Preview penuh: [`docs/previews/preview-fakemlcouple-menu.png`](docs/previews/pre
 
 ---
 
-## 2. Katalog MLBB In-Game Screenshot: `mlbbss` (20 Template)
+## 2. Katalog MLBB In-Game Screenshot: `mlbbss` (50 Template)
 
-Preview penuh: [`docs/previews/preview-mlbbss.png`](docs/previews/preview-mlbbss.png)
+- **Board 1 (1-20):** [`docs/previews/preview-mlbbss.png`](docs/previews/preview-mlbbss.png)
+- **Board 2 (21-50):** [`docs/previews/preview-mlbbss-board2.png`](docs/previews/preview-mlbbss-board2.png)
+
+### Board 1 (1-20)
 
 | ID | Hero Couple | Tema / Keterangan |
 | :---: | :--- | :--- |
@@ -62,6 +65,41 @@ Preview penuh: [`docs/previews/preview-mlbbss.png`](docs/previews/preview-mlbbss
 | `18` | **Yi Sun-shin X Floryn** | Collector Couple |
 | `19` | **Floryn X Ling 3** | Heart & Angry Emote |
 | `20` | **Ling X Benedetta** | Serene Plume & Purple |
+
+### Board 2 (21-50: Random Duo)
+
+| ID | Hero Couple | Tema / Keterangan |
+| :---: | :--- | :--- |
+| `21` | **Ling X Suyou** | Horn Emote |
+| `22` | **Suyou X Ling** | Clash Mid |
+| `23` | **Suyou X Benedetta** | Wlee Emote |
+| `24` | **Gusion X Benedetta** | Wlee & Horn |
+| `25` | **Yin X Ling** | Iori & Gojo |
+| `26` | **Fanny X Angela** | Double Heart |
+| `27` | **Kagura X Gusion** | Blossom & Laugh |
+| `28` | **Itachi X Kakashi** | Naruto Clash |
+| `29` | **Gojo X Megumi** | EVOS Emote |
+| `30` | **Kakashi X Granger** | Geek Fam Emote |
+| `31` | **Ling X Floryn** | Angela & Melon |
+| `32` | **Hayabusa X Minato** | Naruto Dash |
+| `33` | **Granger X Lunox** | Pro Emote Clash |
+| `34` | **Rafaela X Argus** | Winged Clash |
+| `35` | **Kagura X Suyou** | Heart & Love |
+| `36` | **Gojo X Yin** | Liquid Emote |
+| `37` | **Lancelot X Yin** | Horn Emotes |
+| `38` | **Yin X Yi Sun-shin** | Cry & Wlee |
+| `39` | **Chou X Yu Zhong** | KOF & Dragon |
+| `40` | **Yu Zhong X Nolan** | Dragon & Void |
+| `41` | **Benedetta X Fanny** | Horn & Laugh |
+| `42` | **Angela X Kagura** | Love Emotes |
+| `43` | **Hayabusa X Fanny** | Slash Clash |
+| `44` | **Fanny X Lancelot** | Blade Clash |
+| `45` | **Suyou X Julian** | Sleep & Horn |
+| `46` | **Granger X Fanny** | Iori Emote |
+| `47` | **Lancelot X Fanny** | Gojo & Sheeesh |
+| `48` | **Hayabusa X Granger** | Gojo & Guile |
+| `49` | **Ling X Floryn 2** | Sorry UwU |
+| `50` | **Kimmy X Lunox** | Aurora Emote |
 
 ---
 

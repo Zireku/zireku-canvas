@@ -11,7 +11,7 @@ import { renderSetupGaming } from './setupgaming.js'
 import { renderFakeTTVT } from './fakettvt.js'
 import { renderClubQuotes } from './clubquotes.js'
 import { renderFakeMlCouple, renderFakeMlCoupleApi, buildFakeMlCouplePreviewBuffer, FAKE_ML_COUPLE_TEMPLATES } from './fakemlcouple.js'
-import { renderMlbbSs, renderMlbbSsApi, buildMlbbSsPreviewBuffer, MLBB_SS_TEMPLATES } from './mlbbss.js'
+import { renderMlbbSs, renderMlbbSsApi, buildMlbbSsPreviewBuffer, buildMlbbSsBoard2PreviewBuffer, buildBoardPreviewBuffer, MLBB_SS_BOARD2_URL, MLBB_SS_TEMPLATES } from './mlbbss.js'
 import { renderMlbbCouple, renderMlbbCoupleApi, buildMlbbCouplePreviewBuffer, MLBB_COUPLE_TEMPLATES } from './mlbbcouple.js'
 
 registerFonts()
@@ -35,6 +35,12 @@ export {
   renderMlbbSs,
   renderMlbbSsApi,
   buildMlbbSsPreviewBuffer,
+
+  buildMlbbSsBoard2PreviewBuffer,
+
+  buildBoardPreviewBuffer,
+
+  MLBB_SS_BOARD2_URL,
   MLBB_SS_TEMPLATES,
   renderMlbbCouple,
   renderMlbbCoupleApi,
@@ -66,6 +72,12 @@ export default {
   renderMlbbSs,
   renderMlbbSsApi,
   buildMlbbSsPreviewBuffer,
+
+  buildMlbbSsBoard2PreviewBuffer,
+
+  buildBoardPreviewBuffer,
+
+  MLBB_SS_BOARD2_URL,
   MLBB_SS_TEMPLATES,
   renderMlbbCouple,
   renderMlbbCoupleApi,

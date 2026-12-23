@@ -40,7 +40,7 @@ const server = http.createServer(async (req, res) => {
     return res.end(JSON.stringify({
       status: 'ok',
       engine: 'zireku-canvas',
-      version: '1.3.0',
+      version: '1.4.0',
       uptime: process.uptime()
     }))
   }
@@ -140,6 +140,12 @@ const server = http.createServer(async (req, res) => {
 
     if (url.pathname === '/api/mlbbss/preview') {
       const buffer = await zirekuCanvas.buildMlbbSsPreviewBuffer()
+      res.writeHead(200, { 'Content-Type': 'image/png' })
+      return res.end(buffer)
+    }
+
+    if (url.pathname === '/api/mlbbss/board2' || url.pathname === '/api/mlbbss/preview/2') {
+      const buffer = await zirekuCanvas.buildMlbbSsBoard2PreviewBuffer()
       res.writeHead(200, { 'Content-Type': 'image/png' })
       return res.end(buffer)
     }
