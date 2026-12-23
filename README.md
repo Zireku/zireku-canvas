@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-1.1.0-FFD166?style=for-the-badge" alt="Version" />
+  <img src="https://img.shields.io/badge/Version-1.2.0-FFD166?style=for-the-badge" alt="Version" />
   <img src="https://img.shields.io/badge/Modules-14-48D896?style=for-the-badge" alt="Modules" />
   <img src="https://img.shields.io/badge/Node.js-18+-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js" />
   <img src="https://img.shields.io/badge/Canvas-@napi--rs/canvas-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="Canvas" />
@@ -22,7 +22,7 @@
 `zireku-canvas` adalah engine grafis berbasis Node.js untuk menghasilkan gambar berkualitas tinggi (WhatsApp iOS mockups, QRIS, testimoni, hingga **MLBB Canvas Studio 2× HD**) langsung dari repository tanpa memenuhi folder `media/` proyek bot Anda.
 
 > **Daftar Lengkap Fitur & Katalog Template (terpisah agar README ringkas):**  
-> 👉 **[Buka tabel.md — 14 Modul Canvas, 15 Template `mlbbss`, & 30 Template `mlbbcouple`](tabel.md)**
+> 👉 **[Buka tabel.md — 14 Modul Canvas, 20 Template `mlbbss`, & 30 Template `mlbbcouple`](tabel.md)**
 
 ---
 
@@ -64,7 +64,7 @@ const lobbyBuf = await zirekuCanvas.renderFakeMlCoupleApi({
   avatar2: avatarBuffer2
 })
 
-// 3. MLBB In-Game Screenshot (1–15)
+// 3. MLBB In-Game Screenshot (1–20)
 const { buffer: ssBuf } = await zirekuCanvas.renderMlbbSs('1', 'Rangga', 'Shizuku')
 const ssPreview = await zirekuCanvas.buildMlbbSsPreviewBuffer()
 
@@ -85,7 +85,7 @@ npm start
 Endpoint MLBB baru (semua `POST`):
 - `POST /api/fakemlcouple` — `{ name1, star1, avatar1, name2, star2, avatar2 }`
 - `POST /api/mlbbss` — `{ id, name1, name2 }`
-- `POST /api/mlbbss/preview` — PNG katalog 15 template
+- `POST /api/mlbbss/preview` — PNG katalog 20 template
 - `POST /api/mlbbcouple` — `{ id, name1, name2 }`
 - `POST /api/mlbbcouple/preview` — PNG katalog 30 template
 

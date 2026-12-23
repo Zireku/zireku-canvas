@@ -160,6 +160,46 @@ const TEMPLATES = {
          { x: 239, y: 480, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 },
          { x: 524, y: 484, align: 'center', maxW: 204, fontSize: 22.0, minSize: 12 }
       ]
+   },
+   '16': {
+      id: '16', title: 'Kagura X Floryn', subtitle: 'Exorcists X Collector',
+      file: path.join(MEDIA_DIR, 'tpl_16.jpg'),
+      slots: [
+         { x: 224, y: 503, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 },
+         { x: 532, y: 519, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 }
+      ]
+   },
+   '17': {
+      id: '17', title: 'Hayabusa X Kagura 2', subtitle: 'Exorcists Couple',
+      file: path.join(MEDIA_DIR, 'tpl_17.jpg'),
+      slots: [
+         { x: 225, y: 505, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 },
+         { x: 567, y: 505, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 }
+      ]
+   },
+   '18': {
+      id: '18', title: 'Yi Sun-shin X Floryn', subtitle: 'Collector Couple',
+      file: path.join(MEDIA_DIR, 'tpl_18.jpg'),
+      slots: [
+         { x: 233, y: 534, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 },
+         { x: 552, y: 517, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 }
+      ]
+   },
+   '19': {
+      id: '19', title: 'Floryn X Ling 3', subtitle: 'Heart & Angry Emote',
+      file: path.join(MEDIA_DIR, 'tpl_19.jpg'),
+      slots: [
+         { x: 217, y: 497, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 },
+         { x: 557, y: 478, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 }
+      ]
+   },
+   '20': {
+      id: '20', title: 'Ling X Benedetta', subtitle: 'Serene Plume & Purple',
+      file: path.join(MEDIA_DIR, 'tpl_20.jpg'),
+      slots: [
+         { x: 229, y: 495, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 },
+         { x: 568, y: 486, align: 'center', maxW: 216, fontSize: 22.0, minSize: 12 }
+      ]
    }
 }
 

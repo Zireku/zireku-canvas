@@ -20,12 +20,12 @@ Kembali ke [README.md](README.md).
 | **Testimoni Transaksi** | `renderBikinTesti(options)` | Mockup 2 layar smartphone (Dark Tech & Clean Dual Phone) untuk memajang bukti transfer dan chat pelanggan. | PNG (1080x1350) | [![Lihat Hasil](https://img.shields.io/badge/Preview-Lihat_Hasil-0969DA?style=flat-square)](docs/previews/preview-bikintesti.jpg) |
 | **Setup Gaming 3D** |
 | **MLBB Fake Couple Lobby** | `renderFakeMlCouple(...)` / `renderFakeMlCoupleApi(opts)` | Kartu lobby couple *Mythical Immortal* dengan 2 foto avatar custom, 2 nama, dan 2 angka bintang berbeda (`POST /api/fakemlcouple`). | PNG (1472×2616, 2× HD) | [![Preview](https://img.shields.io/badge/Preview-Lihat_Hasil-F59E0B?style=flat-square)](docs/previews/preview-fakemlcouple.jpg) |
-| **MLBB In-Game Screenshot** | `renderMlbbSs(id, name1, name2)` / `buildMlbbSsPreviewBuffer()` | Screenshot couple in-game Mobile Legends (**15 template**). Nama presisi di tengah bar HP, warna & bayangan mengikuti map (`POST /api/mlbbss`). | PNG (2× HD) | [![Preview](https://img.shields.io/badge/Preview-15_Template-38BDF8?style=flat-square)](docs/previews/preview-mlbbss.png) |
+| **MLBB In-Game Screenshot** | `renderMlbbSs(id, name1, name2)` / `buildMlbbSsPreviewBuffer()` | Screenshot couple in-game Mobile Legends (**20 template**). Nama presisi di tengah bar HP, warna & bayangan mengikuti map (`POST /api/mlbbss`). | PNG (2× HD) | [![Preview](https://img.shields.io/badge/Preview-20_Template-38BDF8?style=flat-square)](docs/previews/preview-mlbbss.png) |
 | **MLBB Portrait Couple Loading** | `renderMlbbCouple(id, name1, name2)` / `buildMlbbCouplePreviewBuffer()` | Kartu loading screen couple portrait (**30 template**). Font Regular, warna emerald/putih/emas, jarak bunga, & outline tipis 1:1 game asli MLBB (`POST /api/mlbbcouple`). | PNG (2× HD) | [![Preview](https://img.shields.io/badge/Preview-30_Template-48D896?style=flat-square)](docs/previews/preview-mlbbcouple.png) |
 
 ---
 
-## 2. Katalog MLBB In-Game Screenshot — `mlbbss` (15 Template)
+## 2. Katalog MLBB In-Game Screenshot — `mlbbss` (20 Template)
 
 Preview penuh: [`docs/previews/preview-mlbbss.png`](docs/previews/preview-mlbbss.png)
 
@@ -46,6 +46,11 @@ Preview penuh: [`docs/previews/preview-mlbbss.png`](docs/previews/preview-mlbbss
 | `13` | **Kagura X Ling** | Heart & Cloud |
 | `14` | **Floryn X Gusion** | Collector X KOF |
 | `15` | **Floryn X Angela** | Sanrio Heart |
+| `16` | **Kagura X Floryn** | Exorcists X Collector |
+| `17` | **Hayabusa X Kagura 2** | Exorcists Couple |
+| `18` | **Yi Sun-shin X Floryn** | Collector Couple |
+| `19` | **Floryn X Ling 3** | Heart & Angry Emote |
+| `20` | **Ling X Benedetta** | Serene Plume & Purple |
 
 ---
 
@@ -88,7 +93,7 @@ Preview penuh: [`docs/previews/preview-mlbbcouple.png`](docs/previews/preview-ml
 
 ---
 
-## 4. Ringkasan MLBB Canvas Studio (Total 46 Fitur / Template)
+## 4. Ringkasan MLBB Canvas Studio (Total 51 Fitur / Template)
 
 <p align="center">
   <img src="docs/previews/preview-mlbb-bundle.png" alt="MLBB Canvas Studio Bundle" width="100%" />
