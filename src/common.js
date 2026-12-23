@@ -35,7 +35,10 @@ export function registerFonts() {
     { file: 'nk57.otf', name: 'NK57' },
     { file: 'truestory.ttf', name: 'True Story' },
     { file: 'RobotoCondensed-Bold.ttf', name: 'Roboto Condensed Bold' },
-    { file: 'Aldrich-Regular.ttf', name: 'Aldrich' }
+    { file: 'Aldrich-Regular.ttf', name: 'Aldrich' },
+    { file: 'NotoSans-Light.ttf', name: 'Noto Sans Light' },
+    { file: 'NotoSans-Regular.ttf', name: 'Noto Sans Regular' },
+    { file: 'NotoSans-Medium.ttf', name: 'Noto Sans Medium' }
   ]
 
   for (const item of fontMappings) {

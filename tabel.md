@@ -1,0 +1,95 @@
+# Tabel Daftar Fitur & Katalog Template — zireku-canvas
+
+Kembali ke [README.md](README.md).
+
+---
+
+## 1. Daftar Modul Canvas (14 Modul)
+
+| Modul | Fungsi API | Deskripsi & Fitur Utama | Format Output | Hasil Render |
+| :--- | :--- | :--- | :--- | :---: |
+| **Fake Contact iOS (IQontact)** | `renderIQontact(options)` | Tampilan Info Kontak WhatsApp iOS lengkap: foto profil bulat, nama kontak auto-shrink, nomor telepon terformat, jam dinamis, dan tombol aksi suara/video/cari. | PNG (1080x2338) | [![Lihat Hasil](https://img.shields.io/badge/Preview-Lihat_Hasil-0969DA?style=flat-square)](docs/previews/preview-iqontact.jpg) |
+| **Fake Chat iOS (IQC)** | `renderIQC(options)` | WhatsApp iOS incoming message bubble interaktif, dynamic bubble sizing/hugging, natural dark wallpaper, auto font scaling, collision-free timestamp. | PNG (1080x2338) | [![Lihat Hasil](https://img.shields.io/badge/Preview-Lihat_Hasil-0969DA?style=flat-square)](docs/previews/preview-iqc.jpg) |
+| **Fake Quote Status iOS (IQS)** | `renderIQS(options)` | Quote chat balasan status WhatsApp iOS, dual-text (*quote* & *message*), dynamic downward expansion, timestamp presisi. | PNG (591x1280) | [![Lihat Hasil](https://img.shields.io/badge/Preview-Lihat_Hasil-0969DA?style=flat-square)](docs/previews/preview-iqs.jpg) |
+| **Club Quotes Mockup** | `renderClubQuotes(options)` | Mockup papan kutipan club/lounge estetik dengan 2 pilihan background (Billboard Neon & Entrance Bar). | JPEG (1080x1350) | [![Lihat Hasil](https://img.shields.io/badge/Preview-Lihat_Hasil-0969DA?style=flat-square)](docs/previews/preview-clubquotes.jpg) |
+| **Fake Channel iOS** | `renderFakeCH(options)` | Tampilan info WhatsApp Channel lengkap dengan foto profil bulat, jumlah pengikut terformat, dan kartu deskripsi adaptif. | PNG (591x1280) | [![Lihat Hasil](https://img.shields.io/badge/Preview-Lihat_Hasil-0969DA?style=flat-square)](docs/previews/preview-fakech.jpg) |
+| **Fake Group iOS** | `renderFakeGC(options)` | Tampilan info WhatsApp Group dengan dukungan judul multiline, deskripsi dinamis, dan downward push. | PNG (591x1280) | [![Lihat Hasil](https://img.shields.io/badge/Preview-Lihat_Hasil-0969DA?style=flat-square)](docs/previews/preview-fakegc.jpg) |
+| **Fake TikTok Video** | `renderFakeTTVT(options)` | Mockup UI TikTok realistis: avatar plus button, icon sidebar, like/comment/share counter, dan audio credit. | PNG (720x1600) | [![Lihat Hasil](https://img.shields.io/badge/Preview-Lihat_Hasil-0969DA?style=flat-square)](docs/previews/preview-fakettvt.jpg) |
+| **QRIS Generator** | `renderBikinQRIS(options)` | Generator kartu pembayaran QRIS estetik dengan 5 pilihan template (Dark Modern, Anime Monokrom, Pink Notepad, March 7th, Compact WhatsApp). | PNG (1080x1350 / 736x736) | [![Lihat Hasil](https://img.shields.io/badge/Preview-Lihat_Hasil-0969DA?style=flat-square)](docs/previews/preview-bikinqris.jpg) |
+| **Stok Akun 16:9** | `renderBikinStokAkun(options)` | Showcase akun game/sosmed 16:9, judul store 3D extrusion, kontak WA/IG, dan pill harga terformat otomatis. | JPEG (896x1200) | [![Lihat Hasil](https://img.shields.io/badge/Preview-Lihat_Hasil-0969DA?style=flat-square)](docs/previews/preview-bikinstokakun.jpg) |
+| **Testimoni Transaksi** | `renderBikinTesti(options)` | Mockup 2 layar smartphone (Dark Tech & Clean Dual Phone) untuk memajang bukti transfer dan chat pelanggan. | PNG (1080x1350) | [![Lihat Hasil](https://img.shields.io/badge/Preview-Lihat_Hasil-0969DA?style=flat-square)](docs/previews/preview-bikintesti.jpg) |
+| **Setup Gaming 3D** |
+| **MLBB Fake Couple Lobby** | `renderFakeMlCouple(...)` / `renderFakeMlCoupleApi(opts)` | Kartu lobby couple *Mythical Immortal* dengan 2 foto avatar custom, 2 nama, dan 2 angka bintang berbeda (`POST /api/fakemlcouple`). | PNG (1472×2616, 2× HD) | [![Preview](https://img.shields.io/badge/Preview-Lihat_Hasil-F59E0B?style=flat-square)](docs/previews/preview-fakemlcouple.jpg) |
+| **MLBB In-Game Screenshot** | `renderMlbbSs(id, name1, name2)` / `buildMlbbSsPreviewBuffer()` | Screenshot couple in-game Mobile Legends (**15 template**). Nama presisi di tengah bar HP, warna & bayangan mengikuti map (`POST /api/mlbbss`). | PNG (2× HD) | [![Preview](https://img.shields.io/badge/Preview-15_Template-38BDF8?style=flat-square)](docs/previews/preview-mlbbss.png) |
+| **MLBB Portrait Couple Loading** | `renderMlbbCouple(id, name1, name2)` / `buildMlbbCouplePreviewBuffer()` | Kartu loading screen couple portrait (**30 template**). Font Regular, warna emerald/putih/emas, jarak bunga, & outline tipis 1:1 game asli MLBB (`POST /api/mlbbcouple`). | PNG (2× HD) | [![Preview](https://img.shields.io/badge/Preview-30_Template-48D896?style=flat-square)](docs/previews/preview-mlbbcouple.png) |
+
+---
+
+## 2. Katalog MLBB In-Game Screenshot — `mlbbss` (15 Template)
+
+Preview penuh: [`docs/previews/preview-mlbbss.png`](docs/previews/preview-mlbbss.png)
+
+| ID | Hero Couple | Tema / Keterangan |
+| :---: | :--- | :--- |
+| `1` | **Angela X Floryn** | Collector Couple |
+| `2` | **Kagura X Fanny** | Legend Couple |
+| `3` | **Kagura X Lunox** | Legend Couple |
+| `4` | **Floryn X Ling** | Collector & Peacock |
+| `5` | **Floryn X Ling 2** | River Couple |
+| `6` | **Floryn X Kagura** | Emote Couple |
+| `7` | **Ling X Angela** | Cinnamoroll Emote |
+| `8` | **Arlott X Kagura** | Love Emote |
+| `9` | **Benedetta X Ling** | Action Slash |
+| `10` | **Ling X Fanny** | Legend Max 15 |
+| `11` | **Kagura X Hayabusa** | Action Slash |
+| `12` | **Hayabusa X Kagura** | River Heart Emote |
+| `13` | **Kagura X Ling** | Heart & Cloud |
+| `14` | **Floryn X Gusion** | Collector X KOF |
+| `15` | **Floryn X Angela** | Sanrio Heart |
+
+---
+
+## 3. Katalog MLBB Portrait Loading Screen — `mlbbcouple` (30 Template)
+
+Preview penuh: [`docs/previews/preview-mlbbcouple.png`](docs/previews/preview-mlbbcouple.png)
+
+| ID | Hero Couple | Tema / Keterangan |
+| :---: | :--- | :--- |
+| `1` | **Lancelot X Angela** | Kishin Densetsu |
+| `2` | **Angela X Floryn** | Sanrio Characters |
+| `3` | **Ling X Angela** | Collector Couple |
+| `4` | **Gusion X Aurora** | KOF Couple |
+| `5` | **Ling X Angela 2** | Collector X Sanrio |
+| `6` | **Angela X Ling** | Sanrio X Neobeast |
+| `7` | **Lylia X Suyou** | Neobeast X Naruto |
+| `8` | **Floryn X Granger** | Seasons X Collector |
+| `9` | **Floryn X Ling** | Collector Couple |
+| `10` | **Floryn X Granger 2** | Collector X Legend |
+| `11` | **Angela X Fredrinn** | Sanrio X Neobeast |
+| `12` | **Julian X Melissa** | Jujutsu Kaisen |
+| `13` | **Kagura X Hayabusa** | Starlight Couple |
+| `14` | **Kagura X Hayabusa 2** | Starlight X 11.11 |
+| `15` | **Ling X Kagura** | Collector X Legend |
+| `16` | **Aurora X Nolan** | Collector X Nexus Sea |
+| `17` | **Ling X Angela 3** | Collector (Blur BG) |
+| `18` | **Kagura X Hayabusa 3** | Exorcists Couple |
+| `19` | **Angela X Lancelot** | Kishin (Blur BG) |
+| `20` | **Floryn X Xavier** | Seasons X Collector |
+| `21` | **Angela X Yi Sun-shin** | Collector Couple |
+| `22` | **Xavier X Vexana** | Collector Couple |
+| `23` | **Suyou X Zhuxin** | Naruto X 9th Pace |
+| `24` | **Floryn X Suyou** | Sanrio X Naruto |
+| `25` | **Gusion X Lunox** | 11.11 X Legend |
+| `26` | **Angela X Ling** | Kishin X Collector |
+| `27` | **Angela X Aamon** | Kishin X Collector |
+| `28` | **Floryn X Yi Sun-shin** | Collector Couple |
+| `29` | **Suyou X Zhuxin 2** | Naruto X 9th Pace |
+| `30` | **Granger X Kagura** | Collector X Exorcists |
+
+---
+
+## 4. Ringkasan MLBB Canvas Studio (Total 46 Fitur / Template)
+
+<p align="center">
+  <img src="docs/previews/preview-mlbb-bundle.png" alt="MLBB Canvas Studio Bundle" width="100%" />
+</p>

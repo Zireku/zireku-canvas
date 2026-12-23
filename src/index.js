@@ -10,6 +10,9 @@ import { renderBikinTesti } from './bikintesti.js'
 import { renderSetupGaming } from './setupgaming.js'
 import { renderFakeTTVT } from './fakettvt.js'
 import { renderClubQuotes } from './clubquotes.js'
+import { renderFakeMlCouple, renderFakeMlCoupleApi } from './fakemlcouple.js'
+import { renderMlbbSs, renderMlbbSsApi, buildMlbbSsPreviewBuffer, MLBB_SS_TEMPLATES } from './mlbbss.js'
+import { renderMlbbCouple, renderMlbbCoupleApi, buildMlbbCouplePreviewBuffer, MLBB_COUPLE_TEMPLATES } from './mlbbcouple.js'
 
 registerFonts()
 
@@ -25,6 +28,16 @@ export {
   renderSetupGaming,
   renderFakeTTVT,
   renderClubQuotes,
+  renderFakeMlCouple,
+  renderFakeMlCoupleApi,
+  renderMlbbSs,
+  renderMlbbSsApi,
+  buildMlbbSsPreviewBuffer,
+  MLBB_SS_TEMPLATES,
+  renderMlbbCouple,
+  renderMlbbCoupleApi,
+  buildMlbbCouplePreviewBuffer,
+  MLBB_COUPLE_TEMPLATES,
   registerFonts,
   queueRender,
   normalizeAvatar,
@@ -44,6 +57,16 @@ export default {
   renderSetupGaming,
   renderFakeTTVT,
   renderClubQuotes,
+  renderFakeMlCouple,
+  renderFakeMlCoupleApi,
+  renderMlbbSs,
+  renderMlbbSsApi,
+  buildMlbbSsPreviewBuffer,
+  MLBB_SS_TEMPLATES,
+  renderMlbbCouple,
+  renderMlbbCoupleApi,
+  buildMlbbCouplePreviewBuffer,
+  MLBB_COUPLE_TEMPLATES,
   registerFonts,
   queueRender,
   normalizeAvatar,

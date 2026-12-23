@@ -40,7 +40,7 @@ const server = http.createServer(async (req, res) => {
     return res.end(JSON.stringify({
       status: 'ok',
       engine: 'zireku-canvas',
-      version: '1.0.0',
+      version: '1.1.0',
       uptime: process.uptime()
     }))
   }
@@ -115,6 +115,37 @@ const server = http.createServer(async (req, res) => {
 
     if (url.pathname === '/api/fakettvt') {
       const buffer = await zirekuCanvas.renderFakeTTVT(body)
+      res.writeHead(200, { 'Content-Type': 'image/png' })
+      return res.end(buffer)
+    }
+
+
+    if (url.pathname === '/api/fakemlcouple') {
+      const buffer = await zirekuCanvas.renderFakeMlCoupleApi(body)
+      res.writeHead(200, { 'Content-Type': 'image/png' })
+      return res.end(buffer)
+    }
+
+    if (url.pathname === '/api/mlbbss') {
+      const { buffer } = await zirekuCanvas.renderMlbbSsApi(body)
+      res.writeHead(200, { 'Content-Type': 'image/png' })
+      return res.end(buffer)
+    }
+
+    if (url.pathname === '/api/mlbbss/preview') {
+      const buffer = await zirekuCanvas.buildMlbbSsPreviewBuffer()
+      res.writeHead(200, { 'Content-Type': 'image/png' })
+      return res.end(buffer)
+    }
+
+    if (url.pathname === '/api/mlbbcouple') {
+      const { buffer } = await zirekuCanvas.renderMlbbCoupleApi(body)
+      res.writeHead(200, { 'Content-Type': 'image/png' })
+      return res.end(buffer)
+    }
+
+    if (url.pathname === '/api/mlbbcouple/preview') {
+      const buffer = await zirekuCanvas.buildMlbbCouplePreviewBuffer()
       res.writeHead(200, { 'Content-Type': 'image/png' })
       return res.end(buffer)
     }
