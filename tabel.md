@@ -1,4 +1,4 @@
-# Tabel Daftar Fitur & Katalog Template — zireku-canvas
+# Tabel Daftar Fitur & Katalog Template (zireku-canvas)
 
 Kembali ke [README.md](README.md).
 
@@ -25,7 +25,7 @@ Kembali ke [README.md](README.md).
 
 ---
 
-## 2. Katalog MLBB In-Game Screenshot — `mlbbss` (20 Template)
+## 2. Katalog MLBB In-Game Screenshot: `mlbbss` (20 Template)
 
 Preview penuh: [`docs/previews/preview-mlbbss.png`](docs/previews/preview-mlbbss.png)
 
@@ -54,7 +54,7 @@ Preview penuh: [`docs/previews/preview-mlbbss.png`](docs/previews/preview-mlbbss
 
 ---
 
-## 3. Katalog MLBB Portrait Loading Screen — `mlbbcouple` (30 Template)
+## 3. Katalog MLBB Portrait Loading Screen: `mlbbcouple` (30 Template)
 
 Preview penuh: [`docs/previews/preview-mlbbcouple.png`](docs/previews/preview-mlbbcouple.png)
 
