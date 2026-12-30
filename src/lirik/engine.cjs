@@ -18,10 +18,12 @@ const path = require("path");
 const os = require("os");
 try { require("dotenv").config({ path: path.resolve(process.cwd(), ".env"), quiet: true }); } catch {}
 const { createCanvas, loadImage, GlobalFonts } = require("@napi-rs/canvas");
-try {
-  const LIRIK_MEDIA_DIR = process.env.ZIREKU_LIRIK_MEDIA_DIR ? path.resolve(process.env.ZIREKU_LIRIK_MEDIA_DIR) : path.resolve(__dirname, "../../media/lirik");
+const LIRIK_MEDIA_DIR = process.env.ZIREKU_LIRIK_MEDIA_DIR
+  ? path.resolve(process.env.ZIREKU_LIRIK_MEDIA_DIR)
+  : path.resolve(__dirname, "../../media/lirik");
 const LIRIK_FONTS_DIR = path.join(LIRIK_MEDIA_DIR, "fonts");
-const fontDir = LIRIK_FONTS_DIR;
+try {
+  const fontDir = LIRIK_FONTS_DIR;
   const register = (file, family) => {
     const p = path.join(fontDir, file);
     if (fs.existsSync(p) && GlobalFonts?.registerFromPath) GlobalFonts.registerFromPath(p, family);
