@@ -13,6 +13,24 @@ import { renderClubQuotes } from './clubquotes.js'
 import { renderFakeMlCouple, renderFakeMlCoupleApi, buildFakeMlCouplePreviewBuffer, FAKE_ML_COUPLE_TEMPLATES } from './fakemlcouple.js'
 import { renderMlbbSs, renderMlbbSsApi, buildMlbbSsPreviewBuffer, buildMlbbSsBoard2PreviewBuffer, buildMlbbSsBoard3PreviewBuffer, buildBoardPreviewBuffer, MLBB_SS_BOARD2_URL, MLBB_SS_BOARD3_URL, MLBB_SS_TEMPLATES } from './mlbbss.js'
 import { renderMlbbCouple, renderMlbbCoupleApi, buildMlbbCouplePreviewBuffer, MLBB_COUPLE_TEMPLATES } from './mlbbcouple.js'
+import {
+  LIRIK_ENGINE_PATH,
+  LIRIK_THEMES_PATH,
+  LIRIK_UNIVERSAL_FONTS_PATH,
+  LIRIK_MEDIA_DIR,
+  LIRIK_FONTS_DIR,
+  LIRIK_STYLES,
+  DEFAULT_SAD_BG,
+  getLirikBgPath,
+  renderLyricsVideo,
+  renderLirikSad,
+  renderLirikSadVideo,
+  parseLrc,
+  buildPhrases,
+  resolveSadAudioAndLyrics,
+  universalFonts,
+  lirikEngine
+} from './lirik/index.js'
 
 registerFonts()
 
@@ -35,22 +53,32 @@ export {
   renderMlbbSs,
   renderMlbbSsApi,
   buildMlbbSsPreviewBuffer,
-
   buildMlbbSsBoard2PreviewBuffer,
-
-
   buildMlbbSsBoard3PreviewBuffer,
-
   buildBoardPreviewBuffer,
-
   MLBB_SS_BOARD2_URL,
-
   MLBB_SS_BOARD3_URL,
   MLBB_SS_TEMPLATES,
   renderMlbbCouple,
   renderMlbbCoupleApi,
   buildMlbbCouplePreviewBuffer,
   MLBB_COUPLE_TEMPLATES,
+  LIRIK_ENGINE_PATH,
+  LIRIK_THEMES_PATH,
+  LIRIK_UNIVERSAL_FONTS_PATH,
+  LIRIK_MEDIA_DIR,
+  LIRIK_FONTS_DIR,
+  LIRIK_STYLES,
+  DEFAULT_SAD_BG,
+  getLirikBgPath,
+  renderLyricsVideo,
+  renderLirikSad,
+  renderLirikSadVideo,
+  parseLrc,
+  buildPhrases,
+  resolveSadAudioAndLyrics,
+  universalFonts,
+  lirikEngine,
   registerFonts,
   queueRender,
   normalizeAvatar,
@@ -77,22 +105,32 @@ export default {
   renderMlbbSs,
   renderMlbbSsApi,
   buildMlbbSsPreviewBuffer,
-
   buildMlbbSsBoard2PreviewBuffer,
-
-
   buildMlbbSsBoard3PreviewBuffer,
-
   buildBoardPreviewBuffer,
-
   MLBB_SS_BOARD2_URL,
-
   MLBB_SS_BOARD3_URL,
   MLBB_SS_TEMPLATES,
   renderMlbbCouple,
   renderMlbbCoupleApi,
   buildMlbbCouplePreviewBuffer,
   MLBB_COUPLE_TEMPLATES,
+  LIRIK_ENGINE_PATH,
+  LIRIK_THEMES_PATH,
+  LIRIK_UNIVERSAL_FONTS_PATH,
+  LIRIK_MEDIA_DIR,
+  LIRIK_FONTS_DIR,
+  LIRIK_STYLES,
+  DEFAULT_SAD_BG,
+  getLirikBgPath,
+  renderLyricsVideo,
+  renderLirikSad,
+  renderLirikSadVideo,
+  parseLrc,
+  buildPhrases,
+  resolveSadAudioAndLyrics,
+  universalFonts,
+  lirikEngine,
   registerFonts,
   queueRender,
   normalizeAvatar,

@@ -1,4 +1,5 @@
 import http from 'node:http'
+import sharp from 'sharp'
 import zirekuCanvas from './index.js'
 
 const PORT = process.env.PORT || 3000
@@ -23,6 +24,20 @@ function parseJsonBody(req) {
   })
 }
 
+async function resolveOptionalImageBuffer(base64Str, imageUrl) {
+  let raw = null
+  if (base64Str && typeof base64Str === 'string') {
+    const cleaned = base64Str.replace(/^data:image\/[a-zA-Z0-9.+-]+;base64,/, '').trim()
+    if (cleaned) raw = Buffer.from(cleaned, 'base64')
+  } else if (imageUrl && typeof imageUrl === 'string' && /^https?:\/\//i.test(imageUrl.trim())) {
+    const r = await fetch(imageUrl.trim(), { signal: AbortSignal.timeout(15000) })
+    if (!r.ok) throw new Error(`Gagal mengunduh gambar latar (HTTP ${r.status})`)
+    raw = Buffer.from(await r.arrayBuffer())
+  }
+  if (!raw || raw.length < 10) return null
+  return sharp(raw).rotate().png().toBuffer()
+}
+
 const server = http.createServer(async (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*')
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
@@ -40,8 +55,17 @@ const server = http.createServer(async (req, res) => {
     return res.end(JSON.stringify({
       status: 'ok',
       engine: 'zireku-canvas',
-      version: '1.5.0',
+      version: '1.6.0',
       uptime: process.uptime()
+    }))
+  }
+
+  if (req.method === 'GET' && url.pathname === '/api/lirik/styles') {
+    res.writeHead(200, { 'Content-Type': 'application/json' })
+    return res.end(JSON.stringify({
+      status: 'ok',
+      total: zirekuCanvas.LIRIK_STYLES.length,
+      styles: zirekuCanvas.LIRIK_STYLES
     }))
   }
 
@@ -119,7 +143,6 @@ const server = http.createServer(async (req, res) => {
       return res.end(buffer)
     }
 
-
     if (url.pathname === '/api/fakemlcouple') {
       const buffer = await zirekuCanvas.renderFakeMlCoupleApi(body)
       res.writeHead(200, { 'Content-Type': 'image/png' })
@@ -168,11 +191,67 @@ const server = http.createServer(async (req, res) => {
       return res.end(buffer)
     }
 
+    if (url.pathname === '/api/lirik/render') {
+      const style = String(body.style || 'code').trim().toLowerCase()
+      const input = String(body.input || body.query || '').trim()
+      if (!input) {
+        res.writeHead(400, { 'Content-Type': 'application/json' })
+        return res.end(JSON.stringify({ error: 'Parameter "input" (judul lagu / link YT) wajib diisi.' }))
+      }
+      const bgBuffer = await resolveOptionalImageBuffer(body.bgBase64, body.bgUrl)
+      const styleMeta = zirekuCanvas.LIRIK_STYLES.find((s) => s.id === style)
+      const defaultBgPath = !bgBuffer && styleMeta?.defaultBg ? zirekuCanvas.getLirikBgPath(style) : ''
+      const result = await zirekuCanvas.renderLyricsVideo({
+        input,
+        style,
+        blur: body.blur !== false,
+        bgBuffer,
+        bgPath: defaultBgPath,
+        watermark: String(body.watermark || '').trim(),
+        returnBuffer: true,
+        worker: true
+      })
+      res.writeHead(200, {
+        'Content-Type': 'video/mp4',
+        'X-Lirik-Title': encodeURIComponent(result.title || ''),
+        'X-Lirik-Artist': encodeURIComponent(result.artist || ''),
+        'X-Lirik-Style': result.style || style,
+        'X-Lirik-Duration': String(result.durationSec || ''),
+        'X-Lirik-Range': `${result.startClock || ''}-${result.endClock || ''}`
+      })
+      return res.end(result.buffer)
+    }
+
+    if (url.pathname === '/api/lirik/sad') {
+      const query = String(body.query || body.input || '').trim()
+      if (!query) {
+        res.writeHead(400, { 'Content-Type': 'application/json' })
+        return res.end(JSON.stringify({ error: 'Parameter "query" (judul lagu) wajib diisi.' }))
+      }
+      const photoBuf = await resolveOptionalImageBuffer(body.photoBase64 || body.bgBase64, body.photoUrl || body.bgUrl)
+      const result = await zirekuCanvas.renderLirikSadVideo({
+        query,
+        startSec: body.startSec ?? null,
+        durationSec: body.durationSec ?? null,
+        credit: String(body.credit || body.watermark || '').trim(),
+        photoBuf,
+        returnBuffer: true
+      })
+      res.writeHead(200, {
+        'Content-Type': 'video/mp4',
+        'X-Lirik-Title': encodeURIComponent(result.title || ''),
+        'X-Lirik-Artist': encodeURIComponent(result.artist || ''),
+        'X-Lirik-Style': 'sad',
+        'X-Lirik-Duration': String(result.durationSec || '')
+      })
+      return res.end(result.buffer)
+    }
+
     res.writeHead(404, { 'Content-Type': 'application/json' })
     return res.end(JSON.stringify({ error: 'Endpoint tidak ditemukan.' }))
 
   } catch (err) {
-    res.writeHead(500, { 'Content-Type': 'application/json' })
+    res.writeHead(err?.isUserError ? 400 : 500, { 'Content-Type': 'application/json' })
     return res.end(JSON.stringify({ error: err.message || 'Internal Server Error' }))
   }
 })

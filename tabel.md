@@ -4,7 +4,7 @@ Kembali ke [README.md](README.md).
 
 ---
 
-## 1. Daftar Modul Canvas (14 Modul)
+## 1. Daftar Modul Canvas & Video (15 Modul)
 
 | Modul | Fungsi API | Deskripsi & Fitur Utama | Format Output | Hasil Render |
 | :--- | :--- | :--- | :--- | :---: |
@@ -22,6 +22,7 @@ Kembali ke [README.md](README.md).
 | **MLBB Fake Couple Lobby** | `renderFakeMlCouple(...)` / `renderFakeMlCoupleApi(opts)` / `buildFakeMlCouplePreviewBuffer()` | Kartu lobby couple Mythical Immortal (**2 template**: #1 Gold pakai bintang, #2 Classic cukup 2 avatar + 2 nama) (`POST /api/fakemlcouple`). | PNG (1472x2616, 2x HD) | [![Preview](https://img.shields.io/badge/Preview-2_Template-F59E0B?style=flat-square)](docs/previews/preview-fakemlcouple-menu.png) | Kartu lobby couple *Mythical Immortal* dengan 2 foto avatar custom, 2 nama, dan 2 angka bintang berbeda (`POST /api/fakemlcouple`). | PNG (1472×2616, 2× HD) | [![Preview](https://img.shields.io/badge/Preview-Lihat_Hasil-F59E0B?style=flat-square)](docs/previews/preview-fakemlcouple.jpg) |
 | **MLBB In-Game Screenshot** | `renderMlbbSs(id, name1, name2)` / `buildMlbbSsPreviewBuffer()` | Screenshot in-game Mobile Legends (**90 template**: Board 1 = `1-20` Duo, Board 2 = `21-50` Duo, Board 3 = `51-90` Solo 1 nama). Nama presisi di tengah bar HP, warna & bayangan mengikuti map (`POST /api/mlbbss`). | PNG (2× HD) | [![Board 1](https://img.shields.io/badge/Board_1-1--20-38BDF8?style=flat-square)](docs/previews/preview-mlbbss.png) [![Board 2](https://img.shields.io/badge/Board_2-21--50-FFD166?style=flat-square)](docs/previews/preview-mlbbss-board2.png) [![Board 3](https://img.shields.io/badge/Board_3_Solo-51--90-48D896?style=flat-square)](docs/previews/preview-mlbbss-board3.png) |
 | **MLBB Portrait Couple Loading** | `renderMlbbCouple(id, name1, name2)` / `buildMlbbCouplePreviewBuffer()` | Kartu loading screen couple portrait (**30 template**). Font Regular, warna emerald/putih/emas, jarak bunga, & outline tipis 1:1 game asli MLBB (`POST /api/mlbbcouple`). | PNG (2× HD) | [![Preview](https://img.shields.io/badge/Preview-30_Template-48D896?style=flat-square)](docs/previews/preview-mlbbcouple.png) |
+| **Lyric Generator (`src/lirik/`)** | `renderLyricsVideo(opts)` / `renderLirikSadVideo(opts)` / `LIRIK_STYLES` | Engine video lirik tersinkronisasi audio + LRC/TTML (**15 gaya**: `code`, `spotify`, `focus`, `anime`, `gfxanime`–`gfxanime6`, `neon`, `polaroid`, `foto`, `foto2`, `sad`) di folder terpisah `src/lirik/` & `media/lirik/` (`POST /api/lirik/render`, `POST /api/lirik/sad`). | MP4 (30/60 FPS) | [![Docs](https://img.shields.io/badge/Docs-Integrasi_Lirik-A855F7?style=flat-square)](docs/lirik-generator.md) |
 
 ---
 

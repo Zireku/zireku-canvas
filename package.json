@@ -1,9 +1,20 @@
 {
   "name": "zireku-canvas",
-  "version": "1.5.0",
-  "description": "High-performance, ultra-realistic WhatsApp iOS canvas & aesthetic social media graphic generator engine.",
+  "version": "1.6.0",
+  "description": "High-performance, ultra-realistic WhatsApp iOS canvas, MLBB studio & 30/60FPS synced lyrics video generator engine.",
   "main": "src/index.js",
   "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./lirik": "./src/lirik/index.js",
+    "./lirik/engine": "./src/lirik/engine.cjs",
+    "./lirik/themes": "./src/lirik/themes.cjs",
+    "./lirik/universal-fonts": "./src/lirik/universal-fonts.cjs",
+    "./lirik/sad": "./src/lirik/sad.js",
+    "./src/*": "./src/*",
+    "./media/*": "./media/*",
+    "./package.json": "./package.json"
+  },
   "bin": {
     "zireku-canvas": "src/server.js"
   },
@@ -25,8 +36,11 @@
     "quote",
     "qris",
     "graphics",
+    "lyrics",
+    "lirik-generator",
     "napi-rs-canvas",
-    "image-generator"
+    "image-generator",
+    "video-generator"
   ],
   "author": "Zireku <contact@zireku.com>",
   "license": "MIT",
@@ -36,6 +50,7 @@
   "homepage": "https://github.com/Zireku/zireku-canvas#readme",
   "dependencies": {
     "@napi-rs/canvas": "^0.1.65",
+    "axios": "^1.7.9",
     "sharp": "^0.34.0"
   },
   "engines": {

@@ -5,8 +5,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-1.5.0-FFD166?style=for-the-badge" alt="Version" />
-  <img src="https://img.shields.io/badge/Modules-14-48D896?style=for-the-badge" alt="Modules" />
+  <img src="https://img.shields.io/badge/Version-1.6.0-FFD166?style=for-the-badge" alt="Version" />
+  <img src="https://img.shields.io/badge/Modules-15-48D896?style=for-the-badge" alt="Modules" />
+  <img src="https://img.shields.io/badge/Lyric_Styles-15-A855F7?style=for-the-badge" alt="Lyric Styles" />
   <img src="https://img.shields.io/badge/Node.js-18+-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js" />
   <img src="https://img.shields.io/badge/Canvas-@napi--rs/canvas-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="Canvas" />
   <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="License" />
@@ -16,8 +17,9 @@
 
 `zireku-canvas` adalah engine grafis berbasis Node.js (Skia / `@napi-rs/canvas`) untuk generate gambar WhatsApp iOS, QRIS, testimoni, dan aset MLBB langsung dari repository. Cocok dipakai di bot WhatsApp agar folder `media/` tetap ringan.
 
-Daftar lengkap 14 modul dan semua nomor template MLBB dipisah ke **[tabel.md](tabel.md)** supaya halaman ini tetap ringkas:
-- **[Lihat tabel.md (14 modul, 2 template `fakemlcouple`, 90 template `mlbbss`, 30 template `mlbbcouple`)](tabel.md)**
+Daftar lengkap modul dan dokumentasi integrasi dipisah agar halaman ini tetap ringkas:
+- **[Lihat tabel.md (15 modul, 2 template `fakemlcouple`, 90 template `mlbbss`, 30 template `mlbbcouple`)](tabel.md)**
+- **[Panduan Lengkap Modul Lyric Generator (`src/lirik/` — 15 gaya video 30/60 FPS)](docs/lirik-generator.md)**
 - **[Panduan Teknis Gabung 2 Avatar (Baileys & Canvas)](docs/panduan-gabung-2-avatar.md)**
 
 ### Instalasi
@@ -66,6 +68,21 @@ const ssBoard3Preview = await zirekuCanvas.buildMlbbSsBoard3PreviewBuffer()
 // 4. MLBB Portrait Couple Loading Screen (nomor 1-30)
 const { buffer: cpBuf } = await zirekuCanvas.renderMlbbCouple('1', 'Rangga', 'Shizuku')
 const cpPreview = await zirekuCanvas.buildMlbbCouplePreviewBuffer()
+
+// 5. Lyric Generator Video (15 gaya 30/60 FPS — folder terpisah src/lirik/ & media/lirik/)
+import { renderLyricsVideo, renderLirikSadVideo, getLirikBgPath } from 'zireku-canvas/lirik'
+const lirikRes = await renderLyricsVideo({
+  input: 'about you the 1975 0:45-1:15',
+  style: 'gfxanime6',
+  bgPath: getLirikBgPath('gfxanime6'),
+  watermark: '@zireku',
+  returnBuffer: true
+})
+const sadRes = await renderLirikSadVideo({
+  query: 'glimpse of us joji 0:40-1:10',
+  credit: '@zireku',
+  returnBuffer: true
+})
 ```
 
 ### Standalone REST API
@@ -84,6 +101,11 @@ Endpoint MLBB (semua metode `POST`):
 - `POST /api/mlbbss/board3` : mengembalikan PNG katalog Board 3 (nomor 51-90, solo)
 - `POST /api/mlbbcouple` : `{ id, name1, name2 }`
 - `POST /api/mlbbcouple/preview` : mengembalikan PNG katalog 30 template
+
+Endpoint Lyric Generator (dokumentasi lengkap di **[docs/lirik-generator.md](docs/lirik-generator.md)**):
+- `GET /api/lirik/styles` : daftar lengkap 15 gaya video lirik beserta resolusi & FPS
+- `POST /api/lirik/render` : `{ input, style?, watermark?, blur?, bgBase64?, bgUrl? }` → mengembalikan `video/mp4`
+- `POST /api/lirik/sad` : `{ query, credit?, startSec?, durationSec?, photoBase64?, photoUrl? }` → mengembalikan `video/mp4` 4:3
 
 Endpoint lain (`/api/iqc`, `/api/iqs`, `/api/iqontact`, `/api/fakech`, `/api/fakegc`, `/api/fakettvt`, `/api/clubquotes`, `/api/bikinqris`, `/api/bikinstokakun`, `/api/bikintesti`, `/api/setupgaming`) juga tersedia, cek lengkapnya di **[tabel.md](tabel.md)**.
 
