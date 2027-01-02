@@ -152,6 +152,42 @@ export const LIRIK_STYLES = [
     description: 'Video lirik 60FPS malam kota dengan paralaks Live2D dan sapuan cahaya ungu sinkron irama.'
   },
   {
+    id: 'gfxanime7',
+    command: 'lirikgfxanime7',
+    name: 'GFX Anime 7 (Crush On You)',
+    resolution: '960x720',
+    fps: 60,
+    customBg: false,
+    watermark: true,
+    blurFlag: false,
+    defaultBg: null,
+    description: 'Video lirik 60FPS dua adegan: telepon malam lalu berubah merah muda penuh hati saat reff, lirik miring muncul per kata.'
+  },
+  {
+    id: 'gfxanime8',
+    command: 'lirikgfxanime8',
+    name: 'GFX Anime 8 (Moonlight Call)',
+    resolution: '960x720',
+    fps: 60,
+    customBg: false,
+    watermark: true,
+    blurFlag: false,
+    defaultBg: null,
+    description: 'Video lirik 60FPS dua adegan: telepon malam berbulan lalu merah muda saat reff, karakter dan lirik bertukar sisi.'
+  },
+  {
+    id: 'gfxanime9',
+    command: 'lirikgfxanime9',
+    name: 'GFX Anime 9 (Purple City)',
+    resolution: '960x720',
+    fps: 60,
+    customBg: false,
+    watermark: true,
+    blurFlag: false,
+    defaultBg: null,
+    description: 'Video lirik 60FPS kota ungu dengan kunang-kunang, lirik tulisan tangan huruf kecil muncul per kata.'
+  },
+  {
     id: 'neon',
     command: 'lirikneon',
     name: 'Neon Glow',

@@ -34,7 +34,7 @@ try {
 } catch {}
 const { ensureUniversalFonts, withUniversalFallback, splitGraphemes } = require("./universal-fonts.cjs");
 ensureUniversalFonts();
-const { createStyleRenderer } = require("./themes.cjs");
+const { createStyleRenderer, pickGfx7SwitchSec } = require("./themes.cjs");
 // LIRIK_MEDIA_DIR resolved above from zireku-canvas/media/lirik
 
 const getTempFile = (name, type, ext) =>
@@ -698,6 +698,9 @@ async function loadAnimatedGifFrames(mkCanvas, gifPath) {
 }
 
 function computeGfxConfig(bgImage, style = "gfxanime") {
+  if (style === "gfxanime7" || style === "gfxanime8" || style === "gfxanime9") {
+    return { outW: 960, outH: 720, layoutMode: "landscape", fgW: 960, fgH: 720 };
+  }
   if (style === "gfxanime6") {
     return { outW: 960, outH: 720, layoutMode: "landscape", fgW: 534, fgH: 720 };
   }
@@ -773,7 +776,7 @@ function computeGfxConfig(bgImage, style = "gfxanime") {
   return { outW, outH, layoutMode, fgW, fgH };
 }
 
-function createChromaMp4FrameStream(mp4Path, fgW, fgH, durationSec, streamFps = FPS, variant = "gfxanime") {
+function createChromaMp4FrameStream(mp4Path, fgW, fgH, durationSec, streamFps = FPS, variant = "gfxanime", scenes = null) {
   const { spawn } = require("child_process");
   const frameBytes = fgW * fgH * 4;
   let vf;
@@ -792,14 +795,28 @@ function createChromaMp4FrameStream(mp4Path, fgW, fgH, durationSec, streamFps = 
   } else {
     vf = `fps=${streamFps},crop=432:512:70:64,scale=${fgW}:${fgH}:flags=lanczos,unsharp=5:5:0.85:5:5:0.0,eq=contrast=1.08:saturation=1.15:brightness=0.015,chromakey=0x0044BA:0.13:0.03,despill=type=blue:mix=0.45:expand=0,format=rgba`;
   }
+  let inputArgs = ["-stream_loop", "-1", "-i", mp4Path, "-t", String(durationSec + 1), "-vf", vf];
+  if (scenes && !scenes.nextPath) {
+    // Satu klip latar penuh yang diulang
+    inputArgs = ["-stream_loop", "-1", "-i", mp4Path, "-t", String(durationSec + 1), "-vf", `scale=${fgW}:${fgH}:flags=lanczos,fps=${streamFps},format=rgba`];
+  } else if (scenes) {
+    // Dua klip latar yang dilebur di detik pindah adegan, tetap satu proses ffmpeg.
+    // fps harus paling akhir: di ffmpeg 7 setpts menghapus info frame rate dan xfade menolaknya.
+    const fade = 1;
+    const at = Math.max(0.1, scenes.switchSec - 0.75);
+    const prep = (i) => `[${i}:v]setpts=PTS-STARTPTS,scale=${fgW}:${fgH}:flags=lanczos,format=yuv420p,fps=${streamFps}[s${i}]`;
+    inputArgs = [
+      "-stream_loop", "-1", "-t", (at + fade + 0.2).toFixed(3), "-i", mp4Path,
+      "-stream_loop", "-1", "-t", (durationSec - at + 2).toFixed(3), "-i", scenes.nextPath,
+      "-filter_complex", `${prep(0)};${prep(1)};[s0][s1]xfade=transition=fade:duration=${fade}:offset=${at.toFixed(3)},format=rgba[v]`,
+      "-map", "[v]", "-t", String(durationSec + 1),
+    ];
+  }
   const proc = spawn(
     "ffmpeg",
     [
       "-hide_banner", "-loglevel", "error",
-      "-stream_loop", "-1",
-      "-i", mp4Path,
-      "-t", String(durationSec + 1),
-      "-vf", vf,
+      ...inputArgs,
       "-f", "rawvideo",
       "pipe:1",
     ],
@@ -808,9 +825,11 @@ function createChromaMp4FrameStream(mp4Path, fgW, fgH, durationSec, streamFps = 
 
   let ended = false;
   let streamErr = null;
+  let errText = "";
   const chunks = [];
   let buffered = 0;
   let waiter = null;
+  proc.stderr.on("data", (d) => { if (errText.length < 600) errText += d; });
 
   const tryFulfill = () => {
     if (!waiter) return;
@@ -847,6 +866,7 @@ function createChromaMp4FrameStream(mp4Path, fgW, fgH, durationSec, streamFps = 
       waiter = { resolve };
       tryFulfill();
     }),
+    errorText: () => String(streamErr?.message || errText).trim(),
     close: () => { try { proc.kill("SIGKILL"); } catch {} }
   };
 }
@@ -1111,7 +1131,7 @@ async function renderLyricsVideo({
   timeoutMs = 4 * 60 * 1000,
 }) {
   const { spawn } = require("child_process");
-  const isGfxStyle = style === "gfxanime" || style === "gfxanime2" || style === "gfxanime3" || style === "gfxanime4" || style === "gfxanime5" || style === "gfxanime6";
+  const isGfxStyle = style === "gfxanime" || style === "gfxanime2" || style === "gfxanime3" || style === "gfxanime4" || style === "gfxanime5" || style === "gfxanime6" || style === "gfxanime7" || style === "gfxanime8" || style === "gfxanime9";
   const isFotoStyle = style === "foto" || style === "foto2";
   const isSadStyle = style === "sad";
   const isSmoothStyle = isGfxStyle || style === "anime" || isFotoStyle || isSadStyle;
@@ -1192,6 +1212,7 @@ async function renderLyricsVideo({
   let animeFrames = [];
   let fgStream = null;
   let fgFrameCanvas = null;
+  let switchSec = null;
   if (style === "anime") {
     const gabPath = path.join(LIRIK_MEDIA_DIR, "anime-gab.mp4");
     if (fs.existsSync(gabPath)) {
@@ -1209,6 +1230,18 @@ async function renderLyricsVideo({
         }
       } catch {}
     }
+  } else if (style === "gfxanime9") {
+    const cityPath = path.join(LIRIK_MEDIA_DIR, "gfxanime9-city.mp4");
+    if (!fs.existsSync(cityPath)) throw new Error("Klip latar gfxanime9 tidak ditemukan.");
+    fgFrameCanvas = mkCanvas(fgW, fgH);
+    fgStream = createChromaMp4FrameStream(cityPath, fgW, fgH, durationSec, fgStreamFps, style, {});
+  } else if (style === "gfxanime7" || style === "gfxanime8") {
+    const nightPath = path.join(LIRIK_MEDIA_DIR, `${style}-night.mp4`);
+    const crushPath = path.join(LIRIK_MEDIA_DIR, `${style}-crush.mp4`);
+    if (!fs.existsSync(nightPath) || !fs.existsSync(crushPath)) throw new Error(`Klip latar ${style} tidak ditemukan.`);
+    switchSec = pickGfx7SwitchSec(alignedLyrics, durationSec);
+    fgFrameCanvas = mkCanvas(fgW, fgH);
+    fgStream = createChromaMp4FrameStream(nightPath, fgW, fgH, durationSec, fgStreamFps, style, { nextPath: crushPath, switchSec });
   } else if (style === "gfxanime6") {
     const mp46Path = path.join(LIRIK_MEDIA_DIR, "gfxanime6-char.mp4");
     const char6Path = path.join(LIRIK_MEDIA_DIR, "gfxanime6-char.png");
@@ -1273,6 +1306,7 @@ async function renderLyricsVideo({
           watermark,
           animeFrames,
           fgFrameCanvas,
+          switchSec,
           audioLevels,
         }) || createRenderer(ctx, script, { blur })
       : createRenderer(ctx, buildScript({ lyrics: alignedLyrics, title, artist, durationSec }), { blur });
@@ -1326,6 +1360,7 @@ async function renderLyricsVideo({
       let fgUpdated = false;
       if (fgStream && fgCtx && fgImgData && (i % fgStepMod === 0)) {
         const raw = await fgStream.nextFrame();
+        if (!raw && /^gfxanime[789]$/.test(style) && i === 0) throw new Error(`Latar ${style} gagal dibaca: ${(fgStream.errorText?.() || "tanpa keterangan").slice(0, 200)}`);
         if (raw && raw.length === fgImgData.data.length) {
           fgImgData.data.set(raw);
           fgCtx.putImageData(fgImgData, 0, 0);
@@ -3006,7 +3041,7 @@ async function generateLyricsMotionVideo({ input, outputPath = "", blur = true, 
     if (clipStart === null) {
       const first = track.parsedLrc.find((line) => /[\p{L}\p{N}]/u.test(line.text));
       clipStart = Math.max(0, Math.floor((first ? first.timeStamp : 0) / 1000 - 0.5));
-      if (style === "gfxanime" || style === "gfxanime2" || style === "gfxanime3" || style === "gfxanime4" || style === "gfxanime5" || style === "gfxanime6") {
+      if (style === "gfxanime" || style === "gfxanime2" || style === "gfxanime3" || style === "gfxanime4" || style === "gfxanime5" || style === "gfxanime6" || style === "gfxanime7" || style === "gfxanime8" || style === "gfxanime9") {
         // Snap cleanly to natural lyric phrase end (~28-38s) so full animation & final lyric complete cleanly
         const targetLen = 32;
         const maxLen = 38;

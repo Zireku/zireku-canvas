@@ -18,7 +18,7 @@ zireku-canvas/
 │   └── ...                     # Modul canvas statis (mlbbss.js, iqc.js, dll)
 ├── media/
 │   ├── lirik/                  # Seluruh media latar, loop karakter MP4/GIF, & font khusus lirik
-│   │   ├── fonts/              # Font khusus lirik (Montserrat, OpenSans, Poppins, NanumGothic, DMSerif, dll)
+│   │   ├── fonts/              # Font khusus lirik (Montserrat, OpenSans, Poppins, NanumGothic, DMSerif, ihatcs, dll)
 │   │   └── *.jpg / *.png / *.mp4 / *.gif
 │   └── canvas/                 # Media khusus modul canvas statis (mlbbss, mlbbcouple, dll)
 └── docs/
@@ -54,7 +54,7 @@ npm install github:Zireku/zireku-canvas#main
 
 ---
 
-## 4. Daftar Lengkap 15 Gaya Video Lirik (`LIRIK_STYLES`)
+## 4. Daftar Lengkap 18 Gaya Video Lirik (`LIRIK_STYLES`)
 
 | Style ID | Nama Gaya | Resolusi | FPS | Custom BG | Watermark | Keterangan |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
@@ -68,6 +68,9 @@ npm install github:Zireku/zireku-canvas#main
 | `gfxanime4` | **GFX Anime 4** | 960×720 | 60 | ❌ | ✅ | Loop karakter anime 60FPS dengan transisi halus. |
 | `gfxanime5` | **GFX Anime 5 (Sunset)** | 960×720 | 60 | ✅ | ✅ | Tema senja anime 60FPS + background default/kustom. |
 | `gfxanime6` | **GFX Anime 6 (City Night)** | 960×720 | 60 | ✅ | ✅ | Malam kota paralaks Live2D + sapuan cahaya ungu 60FPS. |
+| `gfxanime7` | **GFX Anime 7 (Crush On You)** | 960×720 | 60 | ❌ | ✅ | Dua adegan: telepon malam → merah muda penuh hati saat reff, lirik miring per kata. |
+| `gfxanime8` | **GFX Anime 8 (Moonlight Call)** | 960×720 | 60 | ❌ | ✅ | Telepon malam berbulan → merah muda saat reff, karakter dan lirik bertukar sisi. |
+| `gfxanime9` | **GFX Anime 9 (Purple City)** | 960×720 | 60 | ❌ | ✅ | Kota malam ungu, kunang-kunang, lirik tulisan tangan huruf kecil. |
 | `neon` | **Neon Glow** | 720×1280 | 30 | ❌ | ❌ | Tipografi neon bercahaya kontras tinggi di latar gelap. |
 | `polaroid` | **Polaroid Aesthetic** | 720×1280 | 30 | ❌ | ❌ | Bingkai foto Polaroid aesthetic + cover lagu. |
 | `foto` | **Night Selfie iPhone** | 720×1280 | 60 | ✅ | ✅ | Bingkai kamera malam iPhone (grid 3×3, 0.5x) + lirik ALL-CAPS. |
@@ -137,6 +140,27 @@ const resCustom = await renderLyricsVideo({
   outputPath: './hasil-foto.mp4'
 })
 ```
+
+### B2. Gaya dengan Latar Video Bawaan (`gfxanime7`, `gfxanime8`, `gfxanime9`)
+
+Latar dan karakter sudah dibundel sebagai klip di `media/lirik/`, jadi `bgPath` / `bgBuffer` tidak diperlukan. Cukup isi `style`:
+
+```js
+const res = await renderLyricsVideo({
+  input: 'about you the 1975 0:45-1:15',
+  style: 'gfxanime9', // atau 'gfxanime7' / 'gfxanime8'
+  watermark: '@namamu', // opsional
+  returnBuffer: true
+})
+```
+
+| Style ID | Klip latar | Font |
+| :--- | :--- | :--- |
+| `gfxanime7` | `gfxanime7-night.mp4`, `gfxanime7-crush.mp4` | `Montserrat.ttf` |
+| `gfxanime8` | `gfxanime8-night.mp4`, `gfxanime8-crush.mp4` | `Montserrat.ttf` |
+| `gfxanime9` | `gfxanime9-city.mp4` | `ihatcs.ttf` |
+
+Pada `gfxanime7` dan `gfxanime8`, adegan berganti otomatis di baris reff terdekat ke tengah klip. Diuji dengan FFmpeg 6.1 dan 7.0.
 
 ### C. Render Gaya Lirik Sad 4:3 (`renderLirikSadVideo`)
 
@@ -216,7 +240,7 @@ Mengembalikan biner **`video/mp4`** beserta metadata di header respons (`X-Lirik
 | Field | Tipe | Wajib | Keterangan |
 | :--- | :--- | :---: | :--- |
 | `input` | `string` | ✅ | Judul lagu / link YouTube, opsional diakhiri `mulai-akhir` (contoh: `about you the 1975 0:45-1:15`). |
-| `style` | `string` | ❌ | Salah satu dari 15 Style ID (default: `"code"`). |
+| `style` | `string` | ❌ | Salah satu dari 18 Style ID (default: `"code"`). |
 | `watermark` | `string` | ❌ | Teks tanda/watermark opsional (untuk gaya `gfxanime*`, `foto`, `foto2`). |
 | `blur` | `boolean` | ❌ | Efek blur pada gaya `code` (default: `true`). |
 | `bgBase64` | `string` | ❌ | Gambar latar kustom dalam format Base64 / Data URL (opsional; otomatis pakai default jika kosong). |

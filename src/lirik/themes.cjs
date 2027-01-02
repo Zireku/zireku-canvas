@@ -7517,6 +7517,400 @@ function createGfxAnime6Renderer({
   return { drawFrame };
 }
 
+// ===== GFXANIME 7 — 60FPS dua adegan (telepon malam -> crush merah muda) dengan lirik miring per kata =====
+// Waktu pindah adegan: awal reff (baris yang diulang) terdekat ke tengah klip, atau baris terdekat ke tengah.
+function pickGfx7SwitchSec(lyrics = [], durationSec = 30) {
+  const lines = lyrics.filter((l) => l && String(l.text || "").trim());
+  const key = (l) => String(l.text).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  const count = new Map();
+  for (const l of lines) count.set(key(l), (count.get(key(l)) || 0) + 1);
+  const mid = durationSec * 0.48;
+  const pool = lines.filter((l) => l.start > durationSec * 0.28 && l.start < durationSec * 0.72);
+  if (!pool.length) return mid;
+  let best = null;
+  for (const l of pool) {
+    const cost = Math.abs(l.start - mid) - (count.get(key(l)) > 1 ? durationSec * 0.12 : 0);
+    if (!best || cost < best.cost) best = { cost, at: l.start };
+  }
+  return Math.max(1.2, best.at);
+}
+
+// ===== GFXANIME 9 — 60FPS kota malam ungu, lirik tulisan tangan huruf kecil muncul per kata =====
+function createGfxAnime9Renderer({
+  createCanvas, ctx, width, height, lyrics = [], durationSec, watermark = "", fgFrameCanvas = null,
+}) {
+  const path = require("path");
+  const fs = require("fs");
+  const { GlobalFonts } = require("@napi-rs/canvas");
+  const hand = path.join(__LIRIK_FONTS_DIR, "ihatcs.ttf");
+  if (fs.existsSync(hand)) GlobalFonts.registerFromPath(hand, "GfxHand");
+  const W = 768, H = 576, K = width / W, TAU = Math.PI * 2;
+  const STACK = withUniversalFallback('"GfxHand", "PoppinsExtraBold", sans-serif');
+  const clamp01 = (v) => Math.min(1, Math.max(0, v));
+  const smooth = (v) => { const x = clamp01(v); return x * x * (3 - 2 * x); };
+  const rnd = (i, s) => { const v = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); };
+  const X0 = 442, TOP = 240, MAX_W = 302;
+  // Font tulisan tangan tidak punya huruf beraksen: é -> e, dan tanda kutip miring -> lurus
+  const plain = (s) => String(s || "").trim().toLowerCase()
+    .replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"')
+    .replace(/[\u00c0-\u024f\u1e00-\u1eff]/g, (c) => c.normalize("NFD").replace(/[\u0300-\u036f]/g, ""));
+
+  const blocks = lyrics.filter((l) => String(l.text || "").trim()).map((l, bi) => {
+    const raw = plain(l.text);
+    let size = 39, lines;
+    if ("letterSpacing" in ctx) ctx.letterSpacing = "1px";
+    for (;;) {
+      ctx.font = `${size}px ${STACK}`;
+      // Ukuran tiap kata sedikit berbeda, jadi sisakan ruang 6%
+      lines = wrapTextLines(ctx, raw, MAX_W * 0.94);
+      const wide = Math.max(0, ...lines.map((ln) => ctx.measureText(ln).width));
+      if ((lines.length <= 3 && wide <= MAX_W * 0.96) || size <= 20) break;
+      size -= 1.5;
+    }
+    const rows = lines.map((ln) => ln.split(/\s+/).filter(Boolean));
+    const total = rows.reduce((a, r) => a + r.length, 0) || 1;
+    const src = (l.hasWordTiming && l.words?.length) ? l.words : (l.autoWords?.length ? l.autoWords : null);
+    const span = Math.max(0.5, (l.sungEnd ?? l.end) - l.start);
+    const words = [];
+    let n = 0;
+    rows.forEach((row, ri) => {
+      let x = 0;
+      for (const text of row) {
+        const k = bi * 17 + n;
+        const sz = size * (0.94 + rnd(k, 1) * 0.15);
+        ctx.font = `${sz}px ${STACK}`;
+        words.push({
+          text, x, ri, sz, dy: (rnd(k, 2) - 0.5) * 4, rot: (rnd(k, 3) - 0.5) * 0.05,
+          start: src && src[n] ? src[n].start : l.start + (n / total) * Math.min(span * 0.75, 2.6),
+        });
+        x += ctx.measureText(text).width + size * 0.34;
+        n += 1;
+      }
+    });
+    // Data waktu kadang tidak urut: kata tidak boleh muncul setelah kata berikutnya
+    for (let i = words.length - 2; i >= 0; i -= 1) words[i].start = Math.min(words[i].start, words[i + 1].start);
+    if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
+    return { start: l.start, end: l.end, size, words };
+  });
+  blocks.forEach((b, i) => {
+    const next = blocks[i + 1];
+    b.out = next ? Math.min(Math.max(b.end, b.start + 0.5), next.start) : Math.max(b.end, b.start + 1);
+  });
+  // Penutup: gambar padam ke hitam, kunang-kunang tetap melayang sebentar
+  const last = blocks[blocks.length - 1];
+  const lastSung = last ? Math.max(...last.words.map((w) => w.start)) + 0.6 : 0;
+  const outroAt = Math.min(durationSec - 0.7, Math.max(durationSec - 1.8, lastSung));
+
+  const fly = createCanvas(64, 64);
+  {
+    const g = fly.getContext("2d");
+    const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gr.addColorStop(0, "rgba(255,225,255,1)");
+    gr.addColorStop(0.1, "rgba(245,110,255,0.95)");
+    gr.addColorStop(0.3, "rgba(200,40,255,0.32)");
+    gr.addColorStop(1, "rgba(150,0,255,0)");
+    g.fillStyle = gr;
+    g.fillRect(0, 0, 64, 64);
+  }
+  function fireflies(t) {
+    for (let i = 0; i < 20; i += 1) {
+      const sp = 12 + rnd(i, 4) * 20;
+      const y = H + 20 - ((t * sp + rnd(i, 5) * (H + 40)) % (H + 40));
+      const x = rnd(i, 6) * W + Math.sin(t * 0.6 + i * 1.7) * 16;
+      const s = 9 + rnd(i, 7) * 11;
+      ctx.globalAlpha = 0.3 + 0.65 * Math.abs(Math.sin(t * 1.1 + i * 2.3));
+      ctx.drawImage(fly, x - s, y - s, s * 2, s * 2);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function drawText(t) {
+    const appear = smooth((t - 0.1) / 0.5);
+    ctx.save();
+    ctx.translate(X0 + Math.sin((t / 5.6) * TAU) * 4, TOP + Math.sin((t / 4.4) * TAU) * 3);
+    ctx.rotate(((-0.8 + 0.8 * Math.sin((t / 6.8) * TAU)) * Math.PI) / 180);
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = "#ffffff";
+    if ("letterSpacing" in ctx) ctx.letterSpacing = "1px";
+    ctx.shadowColor = "rgba(30,0,60,0.75)";
+    ctx.shadowBlur = 5 * K;
+    ctx.shadowOffsetX = 1.2 * K;
+    ctx.shadowOffsetY = 1.6 * K;
+    ctx.globalAlpha = appear;
+    for (const k of [0, 1]) {
+      ctx.beginPath();
+      ctx.ellipse(6 + k * 14, -53 + Math.sin(t * 2.6 + k) * 0.8, 5.6, 7.6, 0.08, 0, TAU);
+      ctx.fill();
+    }
+    for (const b of blocks) {
+      if (t < b.start - 0.06 || t >= b.out) continue;
+      const outA = clamp01((b.out - t) / Math.min(0.22, (b.out - b.start) * 0.25));
+      const lh = b.size * 1.5;
+      for (const w of b.words) {
+        const p = smooth((t - w.start + 0.05) / 0.32);
+        if (p <= 0) continue;
+        ctx.save();
+        ctx.globalAlpha = p * outA;
+        ctx.font = `${w.sz}px ${STACK}`;
+        ctx.translate(w.x, w.ri * lh + w.dy + (1 - p) * 5);
+        ctx.rotate(w.rot);
+        ctx.fillText(w.text, 0, 0);
+        ctx.restore();
+      }
+    }
+    ctx.restore();
+    if (watermark) {
+      ctx.save();
+      ctx.globalAlpha = 0.72 * appear;
+      ctx.font = `17px ${STACK}`;
+      ctx.fillStyle = "#ffffff";
+      ctx.shadowColor = "rgba(30,0,60,0.75)";
+      ctx.shadowBlur = 4 * K;
+      ctx.textAlign = "right";
+      ctx.fillText(ellipsize(ctx, plain(watermark), 300), W - 22, H - 22);
+      ctx.restore();
+    }
+  }
+
+  function drawFrame(t) {
+    ctx.save();
+    ctx.scale(width / W, height / H);
+    ctx.fillStyle = "#0b0414";
+    ctx.fillRect(0, 0, W, H);
+    const off = smooth((t - outroAt) / 0.35);
+    if (off < 1) {
+      if (fgFrameCanvas) ctx.drawImage(fgFrameCanvas, 0, 0, W, H);
+      drawText(t);
+    }
+    if (off > 0) {
+      ctx.fillStyle = `rgba(8,0,14,${off.toFixed(3)})`;
+      ctx.fillRect(0, 0, W, H);
+    }
+    fireflies(t);
+    const black = Math.max(1 - smooth(t / 0.4), smooth((t - (durationSec - 0.35)) / 0.35));
+    if (black > 0) {
+      ctx.fillStyle = `rgba(0,0,0,${black.toFixed(3)})`;
+      ctx.fillRect(0, 0, W, H);
+    }
+    ctx.restore();
+  }
+
+  return { drawFrame };
+}
+
+function createGfxAnime7Renderer({
+  createCanvas, ctx, width, height, lyrics = [], title, artist, durationSec,
+  watermark = "", fgFrameCanvas = null, switchSec = null, variant = "gfxanime7",
+}) {
+  const path = require("path");
+  const fs = require("fs");
+  const { GlobalFonts } = require("@napi-rs/canvas");
+  const mont = path.join(__LIRIK_FONTS_DIR, "Montserrat.ttf");
+  if (fs.existsSync(mont)) GlobalFonts.registerFromPath(mont, "GfxMontserrat");
+  // Kanvas desain 768x576 (sama dengan klip latar) diskalakan ke ukuran video
+  const W = 768, H = 576, K = width / W;
+  const STACK = withUniversalFallback('"GfxMontserrat", "PoppinsExtraBold", sans-serif');
+  // Montserrat adalah font variabel: tebalnya harus diatur lewat fontVariationSettings
+  const setFont = (size, weight) => {
+    ctx.font = `${weight} ${size}px ${STACK}`;
+    if ("fontVariationSettings" in ctx) ctx.fontVariationSettings = `'wght' ${weight}`;
+  };
+  const TAU = Math.PI * 2;
+  const clamp01 = (v) => Math.min(1, Math.max(0, v));
+  const smooth = (v) => { const x = clamp01(v); return x * x * (3 - 2 * x); };
+  // Posisi teks tiap adegan. Gaya 8: karakter pindah ke kanan di adegan kedua, jadi lirik pindah ke kiri
+  const V8 = variant === "gfxanime8";
+  const POS_A = V8 ? { x: 441, top: 218, maxW: 304 } : { x: 426, top: 212, maxW: 312 };
+  const POS_B = V8 ? { x: 48, top: 216, maxW: 272 } : POS_A;
+  const sw = Number.isFinite(switchSec) ? switchSec : pickGfx7SwitchSec(lyrics, durationSec);
+
+  const HOT = /^(crush|love|loves|loved|loving|heart|hearts|baby|kiss|feel|feels|forever|darling|honey|beautiful|cinta|cintaku|sayang|sayangku|hati|hatiku|rindu|rinduku|kangen|suka|jatuh|kasih|kasihku|bahagia|selamanya|manis|cantik|amor|corazon)$/i;
+
+  function layout(l, idx) {
+    const raw = String(l.text || "").trim();
+    const pos = l.start >= sw - 0.05 ? POS_B : POS_A;
+    const MAX_W = pos.maxW;
+    let size = 34, lines;
+    for (;;) {
+      setFont(size, 800);
+      lines = wrapTextLines(ctx, raw, MAX_W);
+      const wide = Math.max(0, ...lines.map((ln) => ctx.measureText(ln).width));
+      if ((lines.length <= 3 && wide <= MAX_W + 6) || size <= 20) break;
+      size -= 2;
+    }
+    const rows = lines.map((ln) => ln.split(/\s+/).filter(Boolean));
+    const total = rows.reduce((a, r) => a + r.length, 0) || 1;
+    const src = (l.hasWordTiming && l.words?.length) ? l.words : (l.autoWords?.length ? l.autoWords : null);
+    const span = Math.max(0.5, (l.sungEnd ?? l.end) - l.start);
+    const spaceW = ctx.measureText(" ").width;
+    let n = 0;
+    const words = [];
+    rows.forEach((row, ri) => {
+      let x = 0;
+      for (const text of row) {
+        const w = ctx.measureText(text).width;
+        const start = src && src[n] ? src[n].start : l.start + (n / total) * Math.min(span * 0.75, 2.6);
+        const bare = text.replace(/[^\p{L}\p{N}]/gu, "");
+        words.push({ text, x, ri, start, hot: l.start >= sw - 0.05 && HOT.test(bare) });
+        x += w + spaceW;
+        n += 1;
+      }
+    });
+    // Data waktu kadang tidak urut: kata tidak boleh muncul setelah kata berikutnya
+    for (let i = words.length - 2; i >= 0; i -= 1) words[i].start = Math.min(words[i].start, words[i + 1].start);
+    // Tanpa kata kunci: satu baris tiap tiga baris reff tetap diberi aksen di kata terakhir
+    if (l.start >= sw - 0.05 && !words.some((w) => w.hot) && idx % 3 === 2 && words.length > 1) words[words.length - 1].hot = true;
+    return { start: l.start, end: l.end, size, rows: rows.length, words, pos };
+  }
+  const blocks = lyrics.filter((l) => String(l.text || "").trim()).map(layout);
+  blocks.forEach((b, i) => {
+    const next = blocks[i + 1];
+    b.out = next ? Math.min(Math.max(b.end, b.start + 0.5), next.start) : Math.max(b.end, b.start + 1);
+    if (V8 && b.pos === POS_A) b.out = Math.min(b.out, sw - 0.15);
+  });
+
+  // Hati & bintang digambar sekali lalu ditempel, supaya ringan
+  const mkHeart = (color) => {
+    const c = createCanvas(64, 64), g = c.getContext("2d");
+    g.fillStyle = color;
+    g.beginPath();
+    g.moveTo(32, 54);
+    g.bezierCurveTo(4, 34, 8, 10, 22, 10);
+    g.bezierCurveTo(28, 10, 32, 15, 32, 19);
+    g.bezierCurveTo(32, 15, 36, 10, 42, 10);
+    g.bezierCurveTo(56, 10, 60, 34, 32, 54);
+    g.fill();
+    return c;
+  };
+  const heart = mkHeart("#ffb3d6");
+  const star = createCanvas(24, 24);
+  {
+    const g = star.getContext("2d");
+    const gr = g.createRadialGradient(12, 12, 0, 12, 12, 12);
+    gr.addColorStop(0, "rgba(255,255,255,1)");
+    gr.addColorStop(0.28, "rgba(255,255,255,0.75)");
+    gr.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = gr;
+    g.fillRect(0, 0, 24, 24);
+  }
+  const rnd = (i, s) => { const v = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); };
+
+  function particles(t) {
+    for (let i = 0; i < 12; i += 1) {
+      const sp = 9 + rnd(i, 1) * 12;
+      const y = H + 10 - ((t * sp + rnd(i, 2) * (H + 20)) % (H + 20));
+      const x = (V8 && t > sw - 0.1 ? 8 : 395) + rnd(i, 3) * 370 + Math.sin(t * 0.7 + i) * 8;
+      const s = 4 + rnd(i, 4) * 4;
+      ctx.globalAlpha = (0.35 + 0.45 * Math.abs(Math.sin(t * 1.3 + i * 2))) * smooth(t / 1.2);
+      ctx.drawImage(star, x - s, y - s, s * 2, s * 2);
+    }
+    const burst = t - (sw - 1.0);
+    if (burst > 0) {
+      for (let i = 0; i < 26; i += 1) {
+        const life = 3.2 + rnd(i, 5) * 2.6;
+        const age = burst - rnd(i, 6) * 1.1;
+        // Ledakan hati saat transisi, sesudahnya hanya beberapa yang terus naik
+        if (age < 0 || (i > 8 && age > life)) continue;
+        const p = (age % life) / life;
+        const s = 7 + rnd(i, 7) * 13;
+        const x = rnd(i, 8) * W + Math.sin(age * 1.6 + i) * 14;
+        ctx.globalAlpha = 0.72 * Math.sin(Math.PI * clamp01(p)) * (i % 2 ? 1 : 0.7);
+        ctx.drawImage(heart, x - s, H + 20 - p * (300 + rnd(i, 9) * 260) - s, s * 2, s * 2);
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  const credit = `_ ${[title, artist].filter(Boolean).join(" - ").toLowerCase()} _`;
+  let creditSize = 16;
+  setFont(creditSize, 700);
+  while (creditSize > 11 && ctx.measureText(credit).width > (V8 ? 288 : 322)) setFont(--creditSize, 700);
+
+  function drawText(t) {
+    const pink = smooth((t - sw + 0.4) / 0.8);
+    const white = pink > 0.5 ? "#fff6fb" : "#ffffff";
+    const pos = t > sw - 0.1 ? POS_B : POS_A;
+    ctx.save();
+    ctx.translate(pos.x + Math.sin((t / 5.2) * TAU) * 3, pos.top + Math.sin((t / 4.1) * TAU) * 2.2);
+    ctx.rotate(((-1.9 + 0.7 * Math.sin((t / 6.4) * TAU)) * Math.PI) / 180);
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+    // Gaya 8: titik dan judul meredup sebentar saat pindah sisi
+    const appear = smooth((t - 0.25) / 0.7) * (V8 ? smooth((Math.abs(t - (sw - 0.1)) - 0.04) / 0.5) : 1);
+
+    // Dua titik di atas lirik, berdenyut pelan
+    ctx.globalAlpha = appear;
+    ctx.fillStyle = white;
+    ctx.shadowColor = pink > 0.5 ? "rgba(255,140,205,0.8)" : "rgba(190,200,255,0.75)";
+    ctx.shadowBlur = 8 * K;
+    for (const k of [0, 1]) {
+      ctx.beginPath();
+      ctx.arc(4 + k * 18, -47, 6.2 + 0.5 * Math.sin(t * 3 + k * 1.4), 0, TAU);
+      ctx.fill();
+    }
+
+    for (const b of blocks) {
+      if (t < b.start - 0.06 || t >= b.out || b.pos !== pos) continue;
+      const fade = Math.min(0.2, (b.out - b.start) * 0.25);
+      const outA = clamp01((b.out - t) / fade);
+      const lh = b.size * 1.13;
+      setFont(b.size, 800);
+      for (const w of b.words) {
+        const p = smooth((t - w.start + 0.05) / 0.3);
+        if (p <= 0) continue;
+        ctx.globalAlpha = p * outA;
+        ctx.shadowColor = w.hot ? "rgba(255,70,140,0.85)" : pink > 0.5 ? "rgba(255,170,220,0.6)" : "rgba(200,210,255,0.55)";
+        ctx.shadowBlur = (w.hot ? 13 : 9) * K;
+        ctx.fillStyle = w.hot ? "#ff5f97" : white;
+        ctx.fillText(w.text, w.x, w.ri * lh + (1 - p) * 5);
+      }
+    }
+
+    ctx.globalAlpha = 0.95 * appear;
+    setFont(creditSize, 700);
+    ctx.shadowColor = "rgba(0,0,0,0.45)";
+    ctx.shadowBlur = 4 * K;
+    ctx.fillStyle = white;
+    ctx.fillText(credit, 2, 119);
+    if (watermark) {
+      ctx.globalAlpha = 0.72 * appear;
+      setFont(13, 700);
+      ctx.fillText(ellipsize(ctx, String(watermark), V8 ? 270 : 300), 14, 140);
+    }
+    ctx.restore();
+  }
+
+  function drawFrame(t) {
+    ctx.save();
+    ctx.scale(width / W, height / H);
+    ctx.fillStyle = "#0b0814";
+    ctx.fillRect(0, 0, W, H);
+    if (fgFrameCanvas) ctx.drawImage(fgFrameCanvas, 0, 0, W, H);
+    particles(t);
+
+    // Kilat merah muda lembut tepat saat pindah adegan
+    const d = t - (sw - 0.25);
+    const flash = d < 0 ? smooth(1 + d / 0.75) : 1 - smooth(d / 0.95);
+    if (flash > 0.004) {
+      const g = ctx.createRadialGradient(W * 0.3, H * 0.5, 20, W * 0.42, H * 0.55, W * 0.8);
+      g.addColorStop(0, `rgba(255,205,226,${(0.62 * flash).toFixed(3)})`);
+      g.addColorStop(1, `rgba(236,110,190,${(0.4 * flash).toFixed(3)})`);
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+    }
+    drawText(t);
+
+    const black = Math.max(1 - smooth(t / 0.6), smooth((t - (durationSec - 0.9)) / 0.9));
+    if (black > 0) {
+      ctx.fillStyle = `rgba(0,0,0,${black.toFixed(3)})`;
+      ctx.fillRect(0, 0, W, H);
+    }
+    ctx.restore();
+  }
+  return { drawFrame };
+}
+
 function createStyleRenderer(style, opts) {
   switch (style) {
     case "spotify":
@@ -7537,6 +7931,12 @@ function createStyleRenderer(style, opts) {
       return createGfxAnime5Renderer(opts);
     case "gfxanime6":
       return createGfxAnime6Renderer(opts);
+    case "gfxanime7":
+      return createGfxAnime7Renderer(opts);
+    case "gfxanime8":
+      return createGfxAnime7Renderer({ ...opts, variant: "gfxanime8" });
+    case "gfxanime9":
+      return createGfxAnime9Renderer(opts);
     case "neon":
       return createNeonRenderer(opts);
     case "polaroid":
@@ -7552,4 +7952,4 @@ function createStyleRenderer(style, opts) {
   }
 }
 
-module.exports = { createStyleRenderer };
+module.exports = { createStyleRenderer, pickGfx7SwitchSec };

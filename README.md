@@ -19,7 +19,7 @@
 
 Daftar lengkap modul dan dokumentasi integrasi dipisah agar halaman ini tetap ringkas:
 - **[Lihat tabel.md (15 modul, 2 template `fakemlcouple`, 90 template `mlbbss`, 30 template `mlbbcouple`)](tabel.md)**
-- **[Panduan Lengkap Modul Lyric Generator (`src/lirik/` — 15 gaya video 30/60 FPS)](docs/lirik-generator.md)**
+- **[Panduan Lengkap Modul Lyric Generator (`src/lirik/` — 18 gaya video 30/60 FPS)](docs/lirik-generator.md)**
 - **[Panduan Teknis Gabung 2 Avatar (Baileys & Canvas)](docs/panduan-gabung-2-avatar.md)**
 
 ### Instalasi
@@ -69,7 +69,7 @@ const ssBoard3Preview = await zirekuCanvas.buildMlbbSsBoard3PreviewBuffer()
 const { buffer: cpBuf } = await zirekuCanvas.renderMlbbCouple('1', 'Rangga', 'Shizuku')
 const cpPreview = await zirekuCanvas.buildMlbbCouplePreviewBuffer()
 
-// 5. Lyric Generator Video (15 gaya 30/60 FPS — folder terpisah src/lirik/ & media/lirik/)
+// 5. Lyric Generator Video (18 gaya 30/60 FPS — folder terpisah src/lirik/ & media/lirik/)
 import { renderLyricsVideo, renderLirikSadVideo, getLirikBgPath } from 'zireku-canvas/lirik'
 const lirikRes = await renderLyricsVideo({
   input: 'about you the 1975 0:45-1:15',
@@ -103,7 +103,7 @@ Endpoint MLBB (semua metode `POST`):
 - `POST /api/mlbbcouple/preview` : mengembalikan PNG katalog 30 template
 
 Endpoint Lyric Generator (dokumentasi lengkap di **[docs/lirik-generator.md](docs/lirik-generator.md)**):
-- `GET /api/lirik/styles` : daftar lengkap 15 gaya video lirik beserta resolusi & FPS
+- `GET /api/lirik/styles` : daftar lengkap 18 gaya video lirik beserta resolusi & FPS
 - `POST /api/lirik/render` : `{ input, style?, watermark?, blur?, bgBase64?, bgUrl? }` → mengembalikan `video/mp4`
 - `POST /api/lirik/sad` : `{ query, credit?, startSec?, durationSec?, photoBase64?, photoUrl? }` → mengembalikan `video/mp4` 4:3
 

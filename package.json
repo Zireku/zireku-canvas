@@ -1,6 +1,6 @@
 {
   "name": "zireku-canvas",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "High-performance, ultra-realistic WhatsApp iOS canvas, MLBB studio & 30/60FPS synced lyrics video generator engine.",
   "main": "src/index.js",
   "type": "module",
